@@ -205,18 +205,17 @@ body::before {
   background:var(--bg); border:1.5px solid var(--border);
   border-radius:12px; overflow:hidden;
   transition:border-color .2s;
-  display:flex; flex-direction:row; cursor:default;
+  display:flex; flex-direction:column; cursor:default;
 }
 .r-card:hover { border-color:var(--c); }
 .r-card-top {
-  padding:18px 22px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
-  border-right:1px solid var(--border); border-bottom:none;
-  min-width:160px; flex-shrink:0;
+  padding:16px 20px; display:flex; align-items:center; gap:14px;
+  border-bottom:1px solid var(--border);
 }
 .r-card-icon { font-size:3rem; }
 .r-card-name { font-family:var(--font-head); font-size:2.17rem; font-weight:700; }
 .r-card-type { font-family:var(--font-mono); font-size:1.58rem; color:var(--c); letter-spacing:1px; margin-top:3px; }
-.r-card-body { padding:16px 24px; display:flex; flex-direction:row; gap:24px; flex:1; flex-wrap:wrap; }
+.r-card-body { padding:16px 22px; display:flex; flex-direction:column; gap:12px; flex:1; }
 
 .info-block { }
 .info-label {
@@ -395,6 +394,44 @@ body::before {
   transition:opacity .5s; white-space:nowrap;
   box-shadow:0 4px 24px rgba(0,0,0,.7); opacity:0;
 }
+
+/* ── REPORT EXAMPLE SLIDE MODAL ── */
+#report-modal-overlay {
+  display:none; position:fixed; inset:0; z-index:9950;
+  background:rgba(0,0,0,.75); backdrop-filter:blur(8px);
+  align-items:center; justify-content:center;
+}
+#report-modal-overlay.open { display:flex; }
+#report-modal-box {
+  position:relative;
+  background:var(--bg2); border-radius:20px;
+  width:90vw; max-width:860px;
+  max-height:88vh; overflow-y:auto;
+  transform:translateY(60px) scale(.96); opacity:0;
+  transition:transform .4s cubic-bezier(.4,1.3,.6,1), opacity .3s ease;
+  box-shadow:0 24px 80px rgba(0,0,0,.8);
+}
+#report-modal-overlay.open #report-modal-box {
+  transform:translateY(0) scale(1); opacity:1;
+}
+#report-modal-close {
+  position:sticky; top:0; z-index:10;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 22px;
+  background:rgba(10,12,18,.95); border-bottom:1px solid var(--border);
+  backdrop-filter:blur(8px);
+}
+#report-modal-title {
+  font-family:var(--font-head); font-size:1rem; font-weight:700;
+}
+#report-modal-close button {
+  background:rgba(255,255,255,.08); border:1px solid var(--border);
+  border-radius:8px; color:var(--muted); cursor:pointer;
+  font-size:.85rem; font-weight:700; padding:6px 16px;
+  transition:all .15s;
+}
+#report-modal-close button:hover { border-color:var(--red); color:var(--red); }
+#report-modal-content { padding:0; }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
@@ -556,6 +593,7 @@ body::before {
                   <div class="info-text">Controlar ausentismo, calcular bonificaciones y tomar decisiones de personal.</div>
                 </div>
               </div>
+              <button onclick="showReportExample('asistencia'); event.stopPropagation();" style="margin:4px 18px 16px;padding:10px 18px;border-radius:9px;border:1.5px solid #3B82F6;background:rgba(59,130,246,.08);color:#3B82F6;cursor:pointer;font-family:var(--font-head);font-size:.95rem;font-weight:700;transition:all .15s;width:calc(100% - 44px);" onmouseover="this.style.background='rgba(59,130,246,.2)'" onmouseout="this.style.background='rgba(59,130,246,.08)'">👁 Ver cómo se ve este reporte</button>
             </div>
 
             <div class="r-card" style="--c:#3B82F6;">
@@ -585,6 +623,7 @@ body::before {
                   <div class="info-text">Gestionar el personal, planificar turnos y cumplir obligaciones laborales.</div>
                 </div>
               </div>
+              <button onclick="showReportExample('empleados'); event.stopPropagation();" style="margin:4px 18px 16px;padding:10px 0;border-radius:9px;border:1.5px solid #3B82F6;background:rgba(59,130,246,.08);color:#3B82F6;cursor:pointer;font-family:var(--font-head);font-size:.95rem;font-weight:700;transition:all .15s;width:calc(100% - 36px);" onmouseover="this.style.background='rgba(59,130,246,.2)'" onmouseout="this.style.background='rgba(59,130,246,.08)'">👁 Ver ejemplo de este reporte</button>
             </div>
 
           </div>
@@ -632,6 +671,7 @@ body::before {
                   <div class="info-text">Identificar productos más vendidos y planificar estrategias comerciales.</div>
                 </div>
               </div>
+              <button onclick="showReportExample('ventas'); event.stopPropagation();" style="margin:4px 18px 16px;padding:10px 0;border-radius:9px;border:1.5px solid #10B981;background:rgba(16,185,129,.08);color:#10B981;cursor:pointer;font-family:var(--font-head);font-size:.95rem;font-weight:700;transition:all .15s;width:calc(100% - 36px);" onmouseover="this.style.background='rgba(16,185,129,.2)'" onmouseout="this.style.background='rgba(16,185,129,.08)'">👁 Ver ejemplo de este reporte</button>
             </div>
 
             <div class="r-card" style="--c:#10B981;">
@@ -661,6 +701,7 @@ body::before {
                   <div class="info-text">Evaluar la rentabilidad del negocio y tomar decisiones de inversión.</div>
                 </div>
               </div>
+              <button onclick="showReportExample('ingresos'); event.stopPropagation();" style="margin:4px 18px 16px;padding:10px 0;border-radius:9px;border:1.5px solid #10B981;background:rgba(16,185,129,.08);color:#10B981;cursor:pointer;font-family:var(--font-head);font-size:.95rem;font-weight:700;transition:all .15s;width:calc(100% - 36px);" onmouseover="this.style.background='rgba(16,185,129,.2)'" onmouseout="this.style.background='rgba(16,185,129,.08)'">👁 Ver ejemplo de este reporte</button>
             </div>
 
           </div>
@@ -708,6 +749,7 @@ body::before {
                   <div class="info-text">Controlar existencias y planificar órdenes de compra con anticipación.</div>
                 </div>
               </div>
+              <button onclick="showReportExample('inventario'); event.stopPropagation();" style="margin:4px 18px 16px;padding:10px 18px;border-radius:9px;border:1.5px solid #F59E0B;background:rgba(245,158,11,.08);color:#F59E0B;cursor:pointer;font-family:var(--font-head);font-size:.95rem;font-weight:700;transition:all .15s;width:calc(100% - 44px);" onmouseover="this.style.background='rgba(245,158,11,.2)'" onmouseout="this.style.background='rgba(245,158,11,.08)'">👁 Ver cómo se ve este reporte</button>
             </div>
 
             <div class="r-card" style="--c:#F59E0B;">
@@ -737,172 +779,11 @@ body::before {
                   <div class="info-text">Rastrear todos los movimientos de productos y detectar irregularidades.</div>
                 </div>
               </div>
+              <button onclick="showReportExample('entradas'); event.stopPropagation();" style="margin:4px 18px 16px;padding:10px 0;border-radius:9px;border:1.5px solid #F59E0B;background:rgba(245,158,11,.08);color:#F59E0B;cursor:pointer;font-family:var(--font-head);font-size:.95rem;font-weight:700;transition:all .15s;width:calc(100% - 36px);" onmouseover="this.style.background='rgba(245,158,11,.2)'" onmouseout="this.style.background='rgba(245,158,11,.08)'">👁 Ver ejemplo de este reporte</button>
             </div>
 
           </div>
         </div>
-      </div>
-
-      <!-- Sample Reports -->
-      <h3 style="font-family:var(--font-head);font-size:1.1rem;font-weight:700;margin:24px 0 14px;color:var(--gold2);">🗂 Así se ve cada tipo de reporte — Encabezado · Detalle · Pie</h3>
-
-      <!-- Row 1: Ventas + Inventario -->
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;">
-
-        <!-- REPORTE DE VENTAS -->
-        <div style="border-radius:14px;overflow:hidden;border:2px solid #10B981;background:var(--bg);">
-          <!-- ENCABEZADO -->
-          <div style="background:linear-gradient(135deg,#0B3325,#0d4030);padding:14px 18px;border-bottom:2px solid #10B981;">
-            <div style="font-family:var(--font-mono);font-size:.65rem;color:rgba(16,185,129,.6);letter-spacing:2px;margin-bottom:6px;">📋 ENCABEZADO</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.88rem;">
-              <div><span style="color:rgba(16,185,129,.7);font-size:.7rem;display:block;">Empresa</span><span style="color:#fff;font-weight:600;">Colmado El Progreso</span></div>
-              <div><span style="color:rgba(16,185,129,.7);font-size:.7rem;display:block;">Tipo de reporte</span><span style="color:#fff;font-weight:600;">Reporte de Ventas</span></div>
-              <div><span style="color:rgba(16,185,129,.7);font-size:.7rem;display:block;">Fecha</span><span style="color:#ccc;">31/01/2025</span></div>
-              <div><span style="color:rgba(16,185,129,.7);font-size:.7rem;display:block;">Período</span><span style="color:#ccc;">Enero 2025</span></div>
-            </div>
-          </div>
-          <!-- DETALLE -->
-          <div style="border-bottom:2px solid #10B981;">
-            <div style="background:rgba(16,185,129,.08);padding:6px 18px;font-family:var(--font-mono);font-size:.62rem;color:#10B981;letter-spacing:2px;">📊 DETALLE</div>
-            <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
-              <thead>
-                <tr style="background:rgba(16,185,129,.12);">
-                  <th style="padding:8px 14px;text-align:left;color:#10B981;font-family:var(--font-mono);font-size:.7rem;border-bottom:1px solid rgba(16,185,129,.2);">PRODUCTO</th>
-                  <th style="padding:8px 14px;text-align:center;color:#10B981;font-family:var(--font-mono);font-size:.7rem;border-bottom:1px solid rgba(16,185,129,.2);">CANTIDAD</th>
-                  <th style="padding:8px 14px;text-align:right;color:#10B981;font-family:var(--font-mono);font-size:.7rem;border-bottom:1px solid rgba(16,185,129,.2);">MONTO (RD$)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr style="border-bottom:1px solid rgba(255,255,255,.05);"><td style="padding:8px 14px;color:#ccc;">Arroz 5 lbs</td><td style="padding:8px 14px;text-align:center;color:#ccc;">120</td><td style="padding:8px 14px;text-align:right;color:#ccc;">14,400</td></tr>
-                <tr style="background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.05);"><td style="padding:8px 14px;color:#ccc;">Aceite 1 lt</td><td style="padding:8px 14px;text-align:center;color:#ccc;">85</td><td style="padding:8px 14px;text-align:right;color:#ccc;">17,000</td></tr>
-                <tr style="border-bottom:1px solid rgba(255,255,255,.05);"><td style="padding:8px 14px;color:#ccc;">Azúcar 2 lbs</td><td style="padding:8px 14px;text-align:center;color:#ccc;">200</td><td style="padding:8px 14px;text-align:right;color:#ccc;">12,000</td></tr>
-                <tr style="border-bottom:1px solid rgba(16,185,129,.2);"><td style="padding:8px 14px;color:#ccc;">Habichuelas 1 lb</td><td style="padding:8px 14px;text-align:center;color:#ccc;">95</td><td style="padding:8px 14px;text-align:right;color:#ccc;">8,550</td></tr>
-                <tr style="background:rgba(16,185,129,.06);"><td style="padding:8px 14px;color:#10B981;font-weight:700;" colspan="2">TOTAL VENDIDO</td><td style="padding:8px 14px;text-align:right;color:#10B981;font-weight:700;">51,950</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <!-- PIE -->
-          <div style="background:rgba(16,185,129,.04);padding:12px 18px;">
-            <div style="font-family:var(--font-mono);font-size:.62rem;color:#10B981;letter-spacing:2px;margin-bottom:8px;">📎 PIE</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.82rem;">
-              <div><span style="color:rgba(16,185,129,.7);font-size:.7rem;display:block;">Observación</span><span style="color:#ccc;">Período con alto volumen de ventas</span></div>
-              <div><span style="color:rgba(16,185,129,.7);font-size:.7rem;display:block;">Elaborado por</span><span style="color:#ccc;">Encargado de ventas</span></div>
-              <div><span style="color:rgba(16,185,129,.7);font-size:.7rem;display:block;">Aprobado por</span><span style="color:#ccc;">Gerente general</span></div>
-              <div><span style="color:rgba(16,185,129,.7);font-size:.7rem;display:block;">Firma</span><span style="color:#555;font-style:italic;">_______________</span></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- REPORTE DE INVENTARIO -->
-        <div style="border-radius:14px;overflow:hidden;border:2px solid #F59E0B;background:var(--bg);">
-          <!-- ENCABEZADO -->
-          <div style="background:linear-gradient(135deg,#3D2800,#4a3200);padding:14px 18px;border-bottom:2px solid #F59E0B;">
-            <div style="font-family:var(--font-mono);font-size:.65rem;color:rgba(245,158,11,.6);letter-spacing:2px;margin-bottom:6px;">📋 ENCABEZADO</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.88rem;">
-              <div><span style="color:rgba(245,158,11,.7);font-size:.7rem;display:block;">Empresa</span><span style="color:#fff;font-weight:600;">Tienda Ropa Moderna</span></div>
-              <div><span style="color:rgba(245,158,11,.7);font-size:.7rem;display:block;">Tipo de reporte</span><span style="color:#fff;font-weight:600;">Reporte de Inventario</span></div>
-              <div><span style="color:rgba(245,158,11,.7);font-size:.7rem;display:block;">Fecha</span><span style="color:#ccc;">31/01/2025</span></div>
-              <div><span style="color:rgba(245,158,11,.7);font-size:.7rem;display:block;">Almacén</span><span style="color:#ccc;">Principal</span></div>
-            </div>
-          </div>
-          <!-- DETALLE -->
-          <div style="border-bottom:2px solid #F59E0B;">
-            <div style="background:rgba(245,158,11,.08);padding:6px 18px;font-family:var(--font-mono);font-size:.62rem;color:#F59E0B;letter-spacing:2px;">📊 DETALLE</div>
-            <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
-              <thead>
-                <tr style="background:rgba(245,158,11,.12);">
-                  <th style="padding:8px 14px;text-align:left;color:#F59E0B;font-family:var(--font-mono);font-size:.7rem;border-bottom:1px solid rgba(245,158,11,.2);">PRODUCTO</th>
-                  <th style="padding:8px 14px;text-align:center;color:#F59E0B;font-family:var(--font-mono);font-size:.7rem;border-bottom:1px solid rgba(245,158,11,.2);">STOCK</th>
-                  <th style="padding:8px 14px;text-align:right;color:#F59E0B;font-family:var(--font-mono);font-size:.7rem;border-bottom:1px solid rgba(245,158,11,.2);">P. UNITARIO</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr style="border-bottom:1px solid rgba(255,255,255,.05);"><td style="padding:8px 14px;color:#ccc;">Camisa blanca</td><td style="padding:8px 14px;text-align:center;color:#ccc;">45</td><td style="padding:8px 14px;text-align:right;color:#ccc;">RD$ 850</td></tr>
-                <tr style="background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.05);"><td style="padding:8px 14px;color:#ccc;">Pantalón negro</td><td style="padding:8px 14px;text-align:center;color:#ccc;">28</td><td style="padding:8px 14px;text-align:right;color:#ccc;">RD$ 1,200</td></tr>
-                <tr style="border-bottom:1px solid rgba(255,255,255,.05);"><td style="padding:8px 14px;color:#ccc;">Zapatos sport</td><td style="padding:8px 14px;text-align:center;color:#ccc;">15</td><td style="padding:8px 14px;text-align:right;color:#ccc;">RD$ 2,500</td></tr>
-                <tr style="border-bottom:1px solid rgba(245,158,11,.2);"><td style="padding:8px 14px;color:#ccc;">Vestido floral</td><td style="padding:8px 14px;text-align:center;color:#ccc;">32</td><td style="padding:8px 14px;text-align:right;color:#ccc;">RD$ 1,800</td></tr>
-                <tr style="background:rgba(245,158,11,.06);"><td style="padding:8px 14px;color:#F59E0B;font-weight:700;" colspan="2">TOTAL EN STOCK</td><td style="padding:8px 14px;text-align:right;color:#F59E0B;font-weight:700;">120 unidades</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <!-- PIE -->
-          <div style="background:rgba(245,158,11,.04);padding:12px 18px;">
-            <div style="font-family:var(--font-mono);font-size:.62rem;color:#F59E0B;letter-spacing:2px;margin-bottom:8px;">📎 PIE</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.82rem;">
-              <div><span style="color:rgba(245,158,11,.7);font-size:.7rem;display:block;">Observación</span><span style="color:#ccc;">Zapatos con stock bajo — reponer</span></div>
-              <div><span style="color:rgba(245,158,11,.7);font-size:.7rem;display:block;">Elaborado por</span><span style="color:#ccc;">Encargado de almacén</span></div>
-              <div><span style="color:rgba(245,158,11,.7);font-size:.7rem;display:block;">Aprobado por</span><span style="color:#ccc;">Gerente de compras</span></div>
-              <div><span style="color:rgba(245,158,11,.7);font-size:.7rem;display:block;">Firma</span><span style="color:#555;font-style:italic;">_______________</span></div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Row 2: Asistencia centrada -->
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;">
-
-        <!-- REPORTE DE ASISTENCIA -->
-        <div style="border-radius:14px;overflow:hidden;border:2px solid #3B82F6;background:var(--bg);">
-          <!-- ENCABEZADO -->
-          <div style="background:linear-gradient(135deg,#1E3A5F,#1a3356);padding:14px 18px;border-bottom:2px solid #3B82F6;">
-            <div style="font-family:var(--font-mono);font-size:.65rem;color:rgba(59,130,246,.6);letter-spacing:2px;margin-bottom:6px;">📋 ENCABEZADO</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.88rem;">
-              <div><span style="color:rgba(59,130,246,.7);font-size:.7rem;display:block;">Institución</span><span style="color:#fff;font-weight:600;">Politécnico NSA</span></div>
-              <div><span style="color:rgba(59,130,246,.7);font-size:.7rem;display:block;">Tipo de reporte</span><span style="color:#fff;font-weight:600;">Reporte de Asistencia</span></div>
-              <div><span style="color:rgba(59,130,246,.7);font-size:.7rem;display:block;">Fecha</span><span style="color:#ccc;">31/01/2025</span></div>
-              <div><span style="color:rgba(59,130,246,.7);font-size:.7rem;display:block;">Período</span><span style="color:#ccc;">Enero 2025</span></div>
-            </div>
-          </div>
-          <!-- DETALLE -->
-          <div style="border-bottom:2px solid #3B82F6;">
-            <div style="background:rgba(59,130,246,.08);padding:6px 18px;font-family:var(--font-mono);font-size:.62rem;color:#3B82F6;letter-spacing:2px;">📊 DETALLE</div>
-            <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
-              <thead>
-                <tr style="background:rgba(59,130,246,.12);">
-                  <th style="padding:8px 14px;text-align:left;color:#3B82F6;font-family:var(--font-mono);font-size:.7rem;border-bottom:1px solid rgba(59,130,246,.2);">NOMBRE EMPLEADO</th>
-                  <th style="padding:8px 14px;text-align:center;color:#3B82F6;font-family:var(--font-mono);font-size:.7rem;border-bottom:1px solid rgba(59,130,246,.2);">DÍAS PRESENTES</th>
-                  <th style="padding:8px 14px;text-align:center;color:#3B82F6;font-family:var(--font-mono);font-size:.7rem;border-bottom:1px solid rgba(59,130,246,.2);">DÍAS AUSENTES</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr style="border-bottom:1px solid rgba(255,255,255,.05);"><td style="padding:8px 14px;color:#ccc;">María Pérez</td><td style="padding:8px 14px;text-align:center;color:#4ADE80;font-weight:600;">22</td><td style="padding:8px 14px;text-align:center;color:#f87171;">1</td></tr>
-                <tr style="background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.05);"><td style="padding:8px 14px;color:#ccc;">Carlos López</td><td style="padding:8px 14px;text-align:center;color:#4ADE80;font-weight:600;">20</td><td style="padding:8px 14px;text-align:center;color:#f87171;">3</td></tr>
-                <tr style="border-bottom:1px solid rgba(255,255,255,.05);"><td style="padding:8px 14px;color:#ccc;">Ana Rodríguez</td><td style="padding:8px 14px;text-align:center;color:#4ADE80;font-weight:600;">23</td><td style="padding:8px 14px;text-align:center;color:#4ADE80;">0</td></tr>
-                <tr style="border-bottom:1px solid rgba(59,130,246,.2);"><td style="padding:8px 14px;color:#ccc;">Luis Martínez</td><td style="padding:8px 14px;text-align:center;color:#4ADE80;font-weight:600;">19</td><td style="padding:8px 14px;text-align:center;color:#f87171;">4</td></tr>
-                <tr style="background:rgba(59,130,246,.06);"><td style="padding:8px 14px;color:#3B82F6;font-weight:700;" colspan="3">Total días laborables del período: 23</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <!-- PIE -->
-          <div style="background:rgba(59,130,246,.04);padding:12px 18px;">
-            <div style="font-family:var(--font-mono);font-size:.62rem;color:#3B82F6;letter-spacing:2px;margin-bottom:8px;">📎 PIE</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.82rem;">
-              <div><span style="color:rgba(59,130,246,.7);font-size:.7rem;display:block;">Observación</span><span style="color:#ccc;">Luis Martínez: ausencias injustificadas</span></div>
-              <div><span style="color:rgba(59,130,246,.7);font-size:.7rem;display:block;">Elaborado por</span><span style="color:#ccc;">Depto. Recursos Humanos</span></div>
-              <div><span style="color:rgba(59,130,246,.7);font-size:.7rem;display:block;">Aprobado por</span><span style="color:#ccc;">Director General</span></div>
-              <div><span style="color:rgba(59,130,246,.7);font-size:.7rem;display:block;">Firma</span><span style="color:#555;font-style:italic;">_______________</span></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Legend card -->
-        <div style="border-radius:14px;border:1px solid rgba(255,255,255,.08);background:var(--dark2);padding:22px 24px;display:flex;flex-direction:column;justify-content:center;gap:20px;">
-          <div style="font-family:var(--font-head);font-size:1rem;font-weight:700;color:var(--gold2);margin-bottom:4px;">🏗️ Las 3 partes de todo reporte</div>
-          <div style="display:flex;align-items:flex-start;gap:14px;">
-            <div style="width:42px;height:42px;border-radius:10px;background:rgba(200,160,0,.15);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">📋</div>
-            <div><div style="font-family:var(--font-head);font-weight:700;color:var(--gold2);font-size:.95rem;">ENCABEZADO</div><div style="font-size:.85rem;color:var(--muted);margin-top:3px;">Identifica quién emite el reporte, el tipo, la fecha y el período. Da contexto al documento.</div></div>
-          </div>
-          <div style="display:flex;align-items:flex-start;gap:14px;">
-            <div style="width:42px;height:42px;border-radius:10px;background:rgba(59,130,246,.15);border:2px solid #3B82F6;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">📊</div>
-            <div><div style="font-family:var(--font-head);font-weight:700;color:#5BC0F8;font-size:.95rem;">DETALLE</div><div style="font-size:.85rem;color:var(--muted);margin-top:3px;">Es el cuerpo del reporte. Contiene la tabla con todos los datos organizados en filas y columnas.</div></div>
-          </div>
-          <div style="display:flex;align-items:flex-start;gap:14px;">
-            <div style="width:42px;height:42px;border-radius:10px;background:rgba(167,139,250,.15);border:2px solid #A78BFA;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">📎</div>
-            <div><div style="font-family:var(--font-head);font-weight:700;color:#A78BFA;font-size:.95rem;">PIE</div><div style="font-size:.85rem;color:var(--muted);margin-top:3px;">Cierra el documento con observaciones, quién lo elaboró, quién lo aprobó y la firma de validez.</div></div>
-          </div>
-        </div>
-
       </div>
 
       <!-- Tabla comparativa -->
@@ -1706,6 +1587,155 @@ window.addEventListener('keydown', function(e) {
 window.addEventListener('keyup', function(e) {
   if (e.key==='PageUp'||e.key==='PageDown') _stopScroll();
 }, true);
+
+// ── REPORT EXAMPLE MODAL ─────────────────────────────────────────
+var REPORT_EXAMPLES = {
+  ventas: {
+    title: '🛒 Reporte de Ventas — Colmado El Progreso',
+    color: '#10B981',
+    enc: { empresa:'Colmado El Progreso', tipo:'Reporte de Ventas', fecha:'31/01/2025', periodo:'Enero 2025' },
+    cols: ['PRODUCTO','CANTIDAD','MONTO (RD$)'],
+    rows: [['Arroz 5 lbs','120','14,400'],['Aceite 1 lt','85','17,000'],['Azúcar 2 lbs','200','12,000'],['Habichuelas 1 lb','95','8,550']],
+    total: ['TOTAL VENDIDO','400','51,950'],
+    pie: { obs:'Período con alto volumen de ventas', elab:'Encargado de ventas', apro:'Gerente general' }
+  },
+  ingresos: {
+    title: '📈 Reporte de Ingresos — Empresa ABC',
+    color: '#10B981',
+    enc: { empresa:'Empresa ABC, S.R.L.', tipo:'Reporte de Ingresos', fecha:'31/01/2025', periodo:'Enero 2025' },
+    cols: ['FUENTE DE INGRESO','MES ANTERIOR (RD$)','MES ACTUAL (RD$)'],
+    rows: [['Ventas al detalle','185,000','212,500'],['Servicios de entrega','12,000','15,800'],['Alquiler local externo','8,500','8,500']],
+    total: ['INGRESO NETO','205,500','236,800'],
+    pie: { obs:'Incremento de 15.2% respecto al mes anterior', elab:'Contador general', apro:'Director financiero' }
+  },
+  asistencia: {
+    title: '📅 Reporte de Asistencia — Politécnico NSA',
+    color: '#3B82F6',
+    enc: { empresa:'Politécnico NSA', tipo:'Reporte de Asistencia', fecha:'31/01/2025', periodo:'Enero 2025' },
+    cols: ['NOMBRE EMPLEADO','DÍAS PRESENTES','DÍAS AUSENTES'],
+    rows: [['María Pérez','22','1'],['Carlos López','20','3'],['Ana Rodríguez','23','0'],['Luis Martínez','19','4']],
+    total: ['TOTAL DÍAS LABORABLES: 23','',''],
+    pie: { obs:'Luis Martínez: 4 ausencias injustificadas', elab:'Depto. Recursos Humanos', apro:'Director General' }
+  },
+  empleados: {
+    title: '👥 Reporte de Empleados — Empresa ABC',
+    color: '#3B82F6',
+    enc: { empresa:'Empresa ABC, S.R.L.', tipo:'Reporte de Empleados', fecha:'31/01/2025', periodo:'Enero 2025' },
+    cols: ['NOMBRE','CARGO','SALARIO (RD$)'],
+    rows: [['Juan García','Gerente de ventas','65,000'],['Laura Méndez','Asistente contable','38,500'],['Pedro Núñez','Almacenista','28,000'],['Carmen Díaz','Cajera','25,000']],
+    total: ['TOTAL NÓMINA','4 empleados','156,500'],
+    pie: { obs:'Nómina dentro del presupuesto asignado', elab:'Recursos Humanos', apro:'Gerencia General' }
+  },
+  inventario: {
+    title: '📦 Reporte de Inventario — Tienda Ropa Moderna',
+    color: '#F59E0B',
+    enc: { empresa:'Tienda Ropa Moderna', tipo:'Reporte de Inventario', fecha:'31/01/2025', periodo:'Al 31/01/2025' },
+    cols: ['PRODUCTO','STOCK','PRECIO UNITARIO (RD$)'],
+    rows: [['Camisa blanca','45','850'],['Pantalón negro','28','1,200'],['Zapatos sport','15','2,500'],['Vestido floral','32','1,800']],
+    total: ['TOTAL EN STOCK','120 unidades',''],
+    pie: { obs:'Zapatos con stock bajo — reponer pronto', elab:'Encargado de almacén', apro:'Gerente de compras' }
+  },
+  entradas: {
+    title: '🔄 Reporte de Entradas y Salidas — Almacén Central',
+    color: '#F59E0B',
+    enc: { empresa:'Distribuidora Del Norte', tipo:'Entradas y Salidas', fecha:'31/01/2025', periodo:'Enero 2025' },
+    cols: ['PRODUCTO','ENTRADAS','SALIDAS'],
+    rows: [['Cemento 50kg','200','185'],['Pintura blanca 1gl','80','72'],['Varillas 3/8"','500','430'],['Bloques 6"','1,200','980']],
+    total: ['BALANCE DEL MES','1,980 und.','1,667 und.'],
+    pie: { obs:'Stock de cemento bajo límite mínimo', elab:'Encargado de logística', apro:'Gerente de operaciones' }
+  }
+};
+
+function buildReportHTML(key) {
+  var d = REPORT_EXAMPLES[key];
+  var c = d.color;
+  var ca = c.replace('#','');
+  var isAsist = (key === 'asistencia');
+
+  var html = '<div style="font-size:.95rem;">';
+
+  // ENCABEZADO
+  html += '<div style="background:linear-gradient(135deg,rgba(0,0,0,.6),rgba(0,0,0,.3));padding:20px 28px;border-bottom:3px solid '+c+';">';
+  html += '<div style="font-family:var(--font-mono);font-size:.7rem;color:'+c+';letter-spacing:3px;margin-bottom:12px;opacity:.8;">📋 ENCABEZADO</div>';
+  html += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">';
+  html += '<div><div style="color:'+c+';font-size:.72rem;opacity:.8;margin-bottom:3px;">Empresa / Institución</div><div style="color:#fff;font-weight:700;font-size:1.1rem;">'+d.enc.empresa+'</div></div>';
+  html += '<div><div style="color:'+c+';font-size:.72rem;opacity:.8;margin-bottom:3px;">Tipo de reporte</div><div style="color:#fff;font-weight:700;font-size:1.1rem;">'+d.enc.tipo+'</div></div>';
+  html += '<div><div style="color:'+c+';font-size:.72rem;opacity:.8;margin-bottom:3px;">Fecha de emisión</div><div style="color:#ccc;font-size:1rem;">'+d.enc.fecha+'</div></div>';
+  html += '<div><div style="color:'+c+';font-size:.72rem;opacity:.8;margin-bottom:3px;">Período</div><div style="color:#ccc;font-size:1rem;">'+d.enc.periodo+'</div></div>';
+  html += '</div></div>';
+
+  // DETALLE
+  html += '<div style="border-bottom:3px solid '+c+';">';
+  html += '<div style="background:rgba(0,0,0,.3);padding:8px 28px;font-family:var(--font-mono);font-size:.7rem;color:'+c+';letter-spacing:3px;opacity:.8;">📊 DETALLE</div>';
+  html += '<table style="width:100%;border-collapse:collapse;font-size:1rem;">';
+  html += '<thead><tr style="background:rgba(0,0,0,.3);">';
+  d.cols.forEach(function(col, i) {
+    var align = i===0 ? 'left' : (i===d.cols.length-1 && !isAsist ? 'right' : 'center');
+    html += '<th style="padding:11px 20px;text-align:'+align+';color:'+c+';font-family:var(--font-mono);font-size:.75rem;border-bottom:1px solid '+c+'40;">'+col+'</th>';
+  });
+  html += '</tr></thead><tbody>';
+  d.rows.forEach(function(row, ri) {
+    html += '<tr style="border-bottom:1px solid rgba(255,255,255,.06);'+(ri%2===1?'background:rgba(255,255,255,.02);':'')+'">';
+    row.forEach(function(cell, ci) {
+      var align = ci===0 ? 'left' : (ci===row.length-1 && !isAsist ? 'right' : 'center');
+      var style = 'padding:11px 20px;color:#ccc;text-align:'+align+';';
+      if (isAsist && ci===1) style = 'padding:11px 20px;color:#4ADE80;font-weight:600;text-align:center;';
+      if (isAsist && ci===2) style = 'padding:11px 20px;color:'+(cell==='0'?'#4ADE80':'#f87171')+';text-align:center;';
+      html += '<td style="'+style+'">'+cell+'</td>';
+    });
+    html += '</tr>';
+  });
+  // Total row
+  html += '<tr style="background:rgba(0,0,0,.2);">';
+  d.total.forEach(function(cell, ci) {
+    var align = ci===0 ? 'left' : (ci===d.total.length-1 && !isAsist ? 'right' : 'center');
+    html += '<td style="padding:11px 20px;color:'+c+';font-weight:700;text-align:'+align+';">'+cell+'</td>';
+  });
+  html += '</tr></tbody></table></div>';
+
+  // PIE
+  html += '<div style="padding:18px 28px;">';
+  html += '<div style="font-family:var(--font-mono);font-size:.7rem;color:'+c+';letter-spacing:3px;margin-bottom:12px;opacity:.8;">📎 PIE</div>';
+  html += '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;">';
+  html += '<div><div style="color:'+c+';font-size:.72rem;opacity:.8;margin-bottom:4px;">Observación</div><div style="color:#ccc;font-size:.9rem;">'+d.pie.obs+'</div></div>';
+  html += '<div><div style="color:'+c+';font-size:.72rem;opacity:.8;margin-bottom:4px;">Elaborado por</div><div style="color:#ccc;font-size:.9rem;">'+d.pie.elab+'</div></div>';
+  html += '<div><div style="color:'+c+';font-size:.72rem;opacity:.8;margin-bottom:4px;">Aprobado por / Firma</div><div style="color:#ccc;font-size:.9rem;">'+d.pie.apro+'</div><div style="color:#444;font-style:italic;margin-top:4px;">_______________</div></div>';
+  html += '</div></div></div>';
+  return html;
+}
+
+function showReportExample(key) {
+  var d = REPORT_EXAMPLES[key];
+  document.getElementById('report-modal-title').textContent = d.title;
+  document.getElementById('report-modal-box').style.borderTop = '3px solid ' + d.color;
+  document.getElementById('report-modal-content').innerHTML = buildReportHTML(key);
+  var overlay = document.getElementById('report-modal-overlay');
+  overlay.classList.add('open');
+  document.getElementById('report-modal-box').scrollTop = 0;
+}
+
+function closeReportModal() {
+  var box = document.getElementById('report-modal-box');
+  box.style.transform = 'translateY(40px) scale(.97)';
+  box.style.opacity = '0';
+  setTimeout(function() {
+    document.getElementById('report-modal-overlay').classList.remove('open');
+    box.style.transform = '';
+    box.style.opacity = '';
+  }, 300);
+}
+
 </script>
+
+<!-- ░░ REPORT EXAMPLE SLIDE MODAL ░░ -->
+<div id="report-modal-overlay" onclick="closeReportModal()">
+  <div id="report-modal-box" onclick="event.stopPropagation()">
+    <div id="report-modal-close">
+      <span id="report-modal-title">📊 Ejemplo de Reporte</span>
+      <button onclick="closeReportModal()">✕ Cerrar</button>
+    </div>
+    <div id="report-modal-content"></div>
+  </div>
+</div>
 </body>
 </html>
