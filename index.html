@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Act. 6.3.4 — Clasificación de Reportes Empresariales | PNSA</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700;900&family=Share+Tech+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* ── VARIABLES ─────────────────────────────────────────────────── */
+:root {
+  --bg:       #0A0C12;
+  --dark2:    #0F1220;
+  --dark3:    #141828;
+  --red:      #D32F2F;
+  --red2:     #3a0000;
+  --gold:     #C8A000;
+  --gold2:    #F0C030;
+  --green:    #1A6B2F;
+  --green2:   #4ADE80;
+  --muted:    #6B7A9F;
+  --white:    #EEF0F8;
+  --border:   rgba(255,255,255,.07);
+  --font-head:'Exo 2', sans-serif;
+  --font-mono:'Share Tech Mono', monospace;
+  --font-body:'Exo 2', sans-serif;
+  --admin:    #3B82F6;
+  --finance:  #10B981;
+  --logistic: #F59E0B;
+  --purple:   #A78BFA;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 20px;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+body::before {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:50px 50px;
+}
+
+/* ── TOP NAV ─────────────────────────────────────────────────────  */
+.topnav {
+  position:sticky; top:0; z-index:100;
+  background:rgba(10,12,18,.92); backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 32px; height:66px;
+}
+.nav-brand {
+  display:flex; align-items:center; gap:10px;
+}
+.nav-brand-icon {
+  width:34px; height:34px; border-radius:9px;
+  background:linear-gradient(135deg,var(--red),#7B1FA2);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.65rem;
+}
+.nav-brand-text {
+  font-family:var(--font-mono); font-size:1.5rem;
+  color:var(--muted); letter-spacing:1.5px;
+}
+.nav-timer-wrap {
+  display:flex; align-items:center; gap:8px;
+  font-family:var(--font-mono);
+}
+.nav-clock {
+  font-size:3.6rem; font-weight:700; color:var(--gold2);
+  letter-spacing:2px; min-width:80px; text-align:center;
+  text-shadow:0 0 16px rgba(240,192,48,.4);
+}
+.nav-timer-btn {
+  width:32px; height:32px; border-radius:8px; border:none;
+  cursor:pointer; font-size:.127.5rem; font-weight:700;
+  transition:all .15s;
+}
+.btn-play { background:rgba(26,107,47,.3); border:1.5px solid var(--green2); color:var(--green2); }
+.btn-play:hover { background:rgba(26,107,47,.5); }
+.btn-stop { background:rgba(211,47,47,.2); border:1.5px solid var(--red); color:var(--red); }
+.btn-stop:hover { background:rgba(211,47,47,.4); }
+.btn-reset-t { background:rgba(255,255,255,.05); border:1px solid var(--border); color:var(--muted); }
+
+/* ── TABS ────────────────────────────────────────────────────────  */
+.tabs-bar {
+  background:var(--dark2); border-bottom:1px solid var(--border);
+  display:flex; position:sticky; top:58px; z-index:99;
+  width:100%;
+}
+.tabs-bar::-webkit-scrollbar { height:3px; }
+.tabs-bar::-webkit-scrollbar-thumb { background:var(--red); border-radius:2px; }
+.tab {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:12px 16px; cursor:pointer; border-bottom:3px solid transparent;
+  transition:all .2s; white-space:nowrap; gap:4px; flex:1; min-width:0;
+  border:none; background:none; color:var(--muted);
+}
+.tab:hover { color:var(--white); background:rgba(255,255,255,.04); }
+.tab.active { border-bottom:3px solid var(--gold); color:var(--white); }
+.tab-icon { font-size:1.6rem; }
+.tab-label { font-family:var(--font-head); font-size:1rem; font-weight:700; letter-spacing:.5px; text-transform:uppercase; }
+.tab-time  { font-family:var(--font-mono); font-size:0.75rem; color:var(--muted); }
+
+/* ── PANELS ──────────────────────────────────────────────────────  */
+.panel { display:none; padding:0; max-width:100%; margin:0; position:relative; z-index:1; }
+.panel.active { display:block; animation:panelIn .3s ease; }
+@keyframes panelIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── SECTION CARDS ───────────────────────────────────────────────  */
+.act-card {
+  background:var(--dark2); border:1px solid var(--border);
+  border-radius:0; margin-bottom:16px; overflow:hidden;
+  border-left:none; border-right:none;
+}
+.act-card-head {
+  padding:20px 40px; display:flex; align-items:center; gap:12px;
+  background:linear-gradient(135deg,var(--dark3),var(--dark2));
+  border-bottom:1px solid var(--border);
+}
+.time-chip {
+  background:var(--red); color:#fff;
+  font-family:var(--font-mono); font-size:1.72rem; font-weight:700;
+  padding:7px 18px; border-radius:6px; white-space:nowrap;
+}
+.act-name { font-family:var(--font-head); font-size:2.47rem; font-weight:700; }
+.act-card-body { padding:26px 40px; }
+.act-desc { font-size:1.95rem; color:#ccc; line-height:1.8; margin-bottom:16px; }
+
+/* ── MINI TIMER ──────────────────────────────────────────────────  */
+.mini-timer {
+  display:flex; align-items:center; gap:10px;
+  background:var(--dark3); border:1px solid #333;
+  border-radius:10px; padding:10px 16px; margin-top:14px;
+}
+.mt-label { font-family:var(--font-mono); font-size:1.5rem; color:var(--muted); letter-spacing:1px; }
+.mt-display { font-family:var(--font-mono); font-size:3.75rem; font-weight:700; color:var(--gold2); min-width:100px; }
+.mt-btn {
+  padding:10px 22px; border-radius:7px; border:1.5px solid #444;
+  background:var(--dark3); color:var(--muted); cursor:pointer;
+  font-family:var(--font-head); font-size:1.58rem; font-weight:700;
+  transition:all .15s;
+}
+.mt-btn.green { border-color:var(--green2); color:var(--green2); }
+.mt-btn:hover { border-color:var(--gold); color:var(--gold2); }
+
+/* ── OBJECTIVE BOX ───────────────────────────────────────────────  */
+.obj-box {
+  background:rgba(200,160,0,.08); border:1px solid rgba(200,160,0,.3);
+  border-left:6px solid var(--gold); border-radius:0;
+  padding:20px 24px; margin-bottom:8px;
+}
+.obj-box-label { font-family:var(--font-mono); font-size:.138rem; color:var(--gold); letter-spacing:2px; margin-bottom:8px; }
+.obj-box-text { font-size:2.03rem; color:var(--white); line-height:1.8; }
+
+/* ── QUESTIONS LIST (saberes / cierre) ───────────────────────────  */
+.q-list { display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-top:16px; }
+.q-item {
+  display:flex; flex-direction:column; gap:14px;
+  background:linear-gradient(145deg,#181c2e,#0f1220);
+  border:1.5px solid rgba(200,160,0,.3);
+  border-top:4px solid var(--gold);
+  border-radius:16px; padding:24px 22px;
+  box-shadow:0 6px 24px rgba(0,0,0,.5);
+  transition:transform .2s, box-shadow .2s;
+}
+.q-item:hover { transform:translateY(-3px); box-shadow:0 10px 32px rgba(0,0,0,.6); }
+.q-num {
+  font-family:var(--font-mono); font-size:1rem; font-weight:700;
+  width:36px; height:36px; border-radius:50%;
+  background:rgba(200,160,0,.15); border:2px solid var(--gold);
+  display:flex; align-items:center; justify-content:center; color:var(--gold2);
+  flex-shrink:0; align-self:flex-start;
+}
+.q-text { font-size:1.3rem; color:var(--white); line-height:1.65; font-weight:500; }
+
+/* ── CATEGORY SECTIONS (development) ────────────────────────────  */
+.cat-section {
+  border-radius:0; overflow:hidden; margin-bottom:16px;
+  border:1px solid var(--border);
+  border-left:none; border-right:none;
+}
+.cat-header {
+  padding:22px 40px; display:flex; align-items:center; gap:14px;
+}
+.cat-icon-box {
+  width:44px; height:44px; border-radius:11px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-size:2.1rem; background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);
+}
+.cat-num { font-family:var(--font-mono); font-size:.142.5rem; letter-spacing:2px; opacity:.7; margin-bottom:4px; }
+.cat-title { font-family:var(--font-head); font-size:2.62rem; font-weight:800; }
+.cat-sub { font-size:1.8rem; color:var(--muted); margin-top:3px; }
+
+.cat-body { padding:0 40px 24px; }
+
+.report-cards { display:flex; flex-direction:column; gap:14px; margin:16px 0; }
+.r-card {
+  background:var(--bg); border:1.5px solid var(--border);
+  border-radius:12px; overflow:hidden;
+  transition:border-color .2s;
+  display:flex; flex-direction:row; cursor:default;
+}
+.r-card:hover { border-color:var(--c); }
+.r-card-top {
+  padding:18px 22px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+  border-right:1px solid var(--border); border-bottom:none;
+  min-width:160px; flex-shrink:0;
+}
+.r-card-icon { font-size:3rem; }
+.r-card-name { font-family:var(--font-head); font-size:2.17rem; font-weight:700; }
+.r-card-type { font-family:var(--font-mono); font-size:1.58rem; color:var(--c); letter-spacing:1px; margin-top:3px; }
+.r-card-body { padding:16px 24px; display:flex; flex-direction:row; gap:24px; flex:1; flex-wrap:wrap; }
+
+.info-block { }
+.info-label {
+  font-family:var(--font-mono); font-size:1.58rem; color:var(--c);
+  letter-spacing:1.5px; text-transform:uppercase; margin-bottom:6px;
+}
+.info-text { font-size:1.83rem; color:#bbb; line-height:1.72; }
+.info-list { list-style:none; display:flex; flex-direction:column; gap:4px; margin-top:4px; }
+.info-list li { font-size:1.83rem; color:#bbb; display:flex; align-items:flex-start; gap:8px; }
+.info-list li::before { content:'—'; color:var(--c); font-size:.112.5rem; margin-top:2px; flex-shrink:0; }
+
+/* ── COMPARISON TABLE ────────────────────────────────────────────  */
+.comp-table { width:100%; border-collapse:collapse; border-radius:12px; overflow:hidden; margin-top:14px; }
+.comp-table th {
+  padding:16px 22px; background:var(--dark3);
+  font-family:var(--font-mono); font-size:1.65rem; letter-spacing:1.5px; color:var(--muted);
+  text-align:left; border-bottom:1px solid var(--border);
+}
+.comp-table td {
+  padding:16px 22px; border-bottom:1px solid var(--border);
+  font-size:1.83rem; vertical-align:top; line-height:1.55; color:#ccc;
+}
+.comp-table tr:last-child td { border-bottom:none; }
+.comp-table tr:nth-child(even) td { background:rgba(255,255,255,.02); }
+.ct-label { font-family:var(--font-head); font-weight:700; font-size:.13.5rem; display:flex; align-items:center; gap:8px; }
+.ct-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+
+/* ── QUIZ ─────────────────────────────────────────────────────── */
+.quiz-wrap { margin-top:4px; }
+.quiz-progress-bar {
+  display:flex; align-items:center; justify-content:space-between;
+  background:var(--dark3); border:1px solid var(--border);
+  border-radius:0; padding:14px 40px; margin-bottom:4px;
+  border-left:none; border-right:none;
+}
+.qp-label { font-family:var(--font-mono); font-size:1rem; color:var(--muted); }
+.qp-score { font-family:var(--font-mono); font-size:1.2rem; font-weight:700; color:var(--gold2); }
+
+.quiz-q-card {
+  background:var(--dark2); border:1px solid var(--border);
+  border-radius:0; padding:28px 40px; margin-bottom:4px;
+  border-left:none; border-right:none;
+  transition:border-color .2s;
+}
+.quiz-q-text { font-size:1.2rem; font-weight:600; color:var(--white); margin-bottom:14px; line-height:1.6; }
+.quiz-opts { display:flex; flex-direction:column; gap:9px; }
+.quiz-opt {
+  padding:12px 18px; border-radius:9px;
+  border:1.5px solid var(--border); background:rgba(255,255,255,.03);
+  font-size:1.1rem; color:var(--white); cursor:pointer;
+  transition:all .18s; text-align:left;
+  display:flex; align-items:center; gap:12px;
+  font-family:var(--font-body);
+}
+.quiz-opt:hover { border-color:rgba(255,255,255,.2); background:rgba(255,255,255,.06); }
+.quiz-opt.correct { border-color:var(--border); background:rgba(255,255,255,.05); color:var(--white); }
+.quiz-opt.wrong   { border-color:var(--border); background:rgba(255,255,255,.05); color:var(--white); }
+.quiz-opt.disabled { pointer-events:none; opacity:.7; }
+.quiz-opt-letter {
+  width:34px; height:34px; border-radius:7px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-mono); font-size:.108rem; font-weight:700;
+  background:var(--dark3); border:1px solid var(--border);
+  color:var(--muted);
+}
+.quiz-feedback {
+  margin-top:14px; padding:14px 18px; border-radius:9px;
+  font-size:1rem; font-weight:500; display:none; line-height:1.5;
+}
+.quiz-feedback.show { display:block; }
+.quiz-feedback.ok  { background:rgba(74,222,128,.08); border:1px solid var(--green2); color:var(--green2); }
+.quiz-feedback.err { background:rgba(211,47,47,.08);  border:1px solid var(--red);    color:#ff8a8a; }
+
+/* ── EVAL RUBRIC ─────────────────────────────────────────────────  */
+.eval-table { width:100%; border-collapse:collapse; border-radius:12px; overflow:hidden; }
+.eval-table th {
+  padding:18px 20px; background:var(--red2);
+  font-family:var(--font-mono); font-size:0.95rem; letter-spacing:1px;
+  color:#fff; text-align:center; border:1px solid #333;
+}
+.eval-table th:first-child { text-align:left; }
+.eval-table td {
+  padding:14px 18px; border:1px solid #333;
+  font-size:1rem; color:#ccc; line-height:1.5; vertical-align:top;
+}
+.eval-table tr:nth-child(odd) td  { background:var(--dark3); }
+.eval-table tr:nth-child(even) td { background:var(--dark2); }
+.ind-name { font-family:var(--font-head); font-weight:700; font-size:1.1rem; margin-bottom:3px; }
+.ind-ctx  { font-family:var(--font-mono); font-size:0.82rem; color:var(--muted); }
+.lvl-btn {
+  display:flex; flex-direction:column; align-items:center; gap:4px;
+  width:100%; padding:8px 4px; border-radius:8px; border:1.5px solid #333;
+  background:var(--dark3); cursor:pointer; transition:all .15s;
+  font-family:var(--font-head); font-size:0.85rem; font-weight:700;
+  color:var(--muted);
+}
+.lvl-btn:hover { border-color:#666; color:var(--white); }
+.lvl-btn.sel-L { border-color:var(--green2); background:rgba(74,222,128,.1); color:var(--green2); }
+.lvl-btn.sel-P { border-color:var(--logistic); background:rgba(245,158,11,.1); color:var(--logistic); }
+.lvl-btn.sel-N { border-color:var(--red); background:rgba(211,47,47,.1); color:#ff6b6b; }
+
+.eval-total-row {
+  display:flex; align-items:center; justify-content:space-between;
+  background:rgba(200,160,0,.08); border:1px solid rgba(200,160,0,.3);
+  border-radius:10px; padding:12px 18px; margin-top:14px;
+}
+.eval-total-label { font-family:var(--font-head); font-weight:700; color:var(--gold); }
+.eval-total-pct   { font-family:var(--font-mono); font-size:2rem; font-weight:700; color:var(--gold2); }
+.eval-total-msg   { font-size:0.85rem; color:var(--muted); margin-top:2px; }
+
+/* ── CHECKLIST OBJ ───────────────────────────────────────────────  */
+.chk-table { width:100%; border-collapse:collapse; border-radius:12px; overflow:hidden; margin-top:10px; }
+.chk-table th {
+  padding:12px 16px; font-family:var(--font-mono); font-size:0.95rem;
+  letter-spacing:1px; color:#fff; text-align:center;
+  border:1px solid #333;
+}
+.chk-table th:first-child { text-align:left; background:var(--red2); }
+.th-l { background:#1A3A1A; }
+.th-p { background:#3D2800; }
+.th-n { background:#3A0000; }
+.chk-table td {
+  padding:12px 16px; border:1px solid #333;
+  font-size:1rem; vertical-align:middle;
+}
+.chk-table tr:nth-child(odd)  td { background:var(--dark3); }
+.chk-table tr:nth-child(even) td { background:var(--dark2); }
+.chk-ind-name { font-family:var(--font-head); font-weight:700; font-size:1.1rem; margin-bottom:3px; }
+.chk-ind-sub  { font-size:0.88rem; color:var(--muted); }
+
+.chk-score-row {
+  display:flex; align-items:center; justify-content:space-between;
+  background:rgba(200,160,0,.08); border:1px solid rgba(200,160,0,.3);
+  border-radius:10px; padding:12px 18px; margin-top:14px;
+}
+.chk-score-label { font-family:var(--font-head); font-weight:700; color:var(--gold); font-size:1.1rem; }
+.chk-score-val   { font-family:var(--font-mono); font-size:2rem; font-weight:700; color:var(--gold2); }
+.chk-score-msg   { font-size:0.85rem; color:var(--muted); margin-top:2px; text-align:right; }
+.chk-bar-wrap    { background:rgba(255,255,255,.06); border-radius:4px; height:5px; margin-top:10px; overflow:hidden; }
+.chk-bar         { height:100%; border-radius:4px; background:linear-gradient(90deg,var(--red2),var(--gold)); transition:width .5s; }
+
+/* ── TOOL BUTTONS ────────────────────────────────────────────────  */
+.tool-row { display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+.tool-btn {
+  display:flex; align-items:center; gap:10px; padding:11px 20px;
+  border-radius:10px; border:1.5px solid; cursor:pointer;
+  font-family:var(--font-head); font-size:.13.5rem; font-weight:700;
+  transition:all .15s; text-decoration:none;
+}
+.btn-gold  { background:rgba(200,160,0,.1); border-color:var(--gold);  color:var(--gold2); }
+.btn-gold:hover  { background:rgba(200,160,0,.2); }
+.btn-muted { background:rgba(255,255,255,.04); border-color:#444; color:var(--muted); cursor:default; }
+.btn-pdi   { background:rgba(240,192,48,.05); border-color:var(--gold2); color:var(--gold2); }
+.btn-pdi:hover { background:rgba(240,192,48,.12); }
+
+/* ── FLOAT TIMER OVERLAY ─────────────────────────────────────────  */
+#float-timer {
+  display:none; position:fixed; bottom:24px; right:24px; z-index:9980;
+  background:rgba(10,12,18,.95); border:2px solid var(--gold);
+  border-radius:18px; padding:12px 24px 10px; text-align:center;
+  backdrop-filter:blur(10px); box-shadow:0 8px 40px rgba(0,0,0,.8);
+  cursor:pointer; min-width:180px;
+  transform:scale(0); transition:transform .5s cubic-bezier(.36,1.8,.6,1);
+}
+#float-timer-display { font-family:var(--font-mono); font-size:6rem; font-weight:700; color:var(--gold2); line-height:1; }
+#float-timer-label   { font-family:var(--font-head); font-size:.10.5rem; color:var(--muted); margin-top:4px; }
+#float-timer-sub     { font-size:.9rem; color:#333; margin-top:4px; }
+
+/* ── REMOTE HUD ──────────────────────────────────────────────────  */
+#remote-hud {
+  position:fixed; bottom:28px; left:50%; transform:translateX(-50%);
+  background:rgba(0,0,0,.9); border:2px solid var(--gold);
+  border-radius:14px; padding:10px 26px;
+  font-family:var(--font-mono); font-size:1.5rem; font-weight:700;
+  color:var(--gold2); z-index:99999; pointer-events:none;
+  transition:opacity .5s; white-space:nowrap;
+  box-shadow:0 4px 24px rgba(0,0,0,.7); opacity:0;
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ── TOP NAV ── -->
+<div class="topnav">
+  <div class="nav-brand">
+    <div class="nav-brand-icon">📊</div>
+    <div>
+      <div class="nav-brand-text">PNSA · ACT. 6.3.4</div>
+      <div style="font-family:var(--font-head);font-size:1.1rem;font-weight:700;color:var(--white);">Ing. Juana Alt. Paulino · Análisis y Diseño de Reportes</div>
+    </div>
+  </div>
+  <div class="nav-timer-wrap">
+    <span class="nav-clock" id="global-clock">50:00</span>
+    <button class="nav-timer-btn btn-play" onclick="globalStart()">▶</button>
+    <button class="nav-timer-btn btn-stop" onclick="globalStop()">■</button>
+    <button class="nav-timer-btn btn-reset-t" onclick="globalReset()">↺</button>
+    <span style="font-family:var(--font-mono);font-size:.65rem;color:var(--muted);margin-left:4px;">10′&nbsp;30′&nbsp;50′</span>
+    <button class="nav-timer-btn btn-reset-t" onclick="globalSet(600)" style="font-size:.65rem;padding:0 6px;">10′</button>
+    <button class="nav-timer-btn btn-reset-t" onclick="globalSet(1800)" style="font-size:.65rem;padding:0 6px;">30′</button>
+    <button class="nav-timer-btn btn-reset-t" onclick="globalSet(3000)" style="font-size:.65rem;padding:0 6px;">50′</button>
+  </div>
+</div>
+
+<!-- ── TABS ── -->
+<div class="tabs-bar" id="tabs-bar">
+  <button class="tab active" id="tab-1" onclick="switchTab(1)">
+    <span class="tab-icon">🚀</span>
+    <span class="tab-label">Conexión</span>
+    <span class="tab-time">0–7 min</span>
+  </button>
+  <button class="tab" id="tab-2" onclick="switchTab(2)">
+    <span class="tab-icon">⚙️</span>
+    <span class="tab-label">Construcción</span>
+    <span class="tab-time">7–40 min</span>
+  </button>
+  <button class="tab" id="tab-3" onclick="switchTab(3)">
+    <span class="tab-icon">🏁</span>
+    <span class="tab-label">Consolidación</span>
+    <span class="tab-time">40–50 min</span>
+  </button>
+  <button class="tab" id="tab-4" onclick="switchTab(4)">
+    <span class="tab-icon">📋</span>
+    <span class="tab-label">Evaluación</span>
+    <span class="tab-time">Rúbrica</span>
+  </button>
+</div>
+
+<!-- ══════════════════════════════ PANEL 1 — CONEXIÓN ══════════════════════════════ -->
+<div class="panel active" id="panel-1">
+
+  <!-- Objetivo -->
+  <div class="act-card">
+    <div class="act-card-head">
+      <span class="time-chip">0–3 min</span>
+      <span class="act-name">🎯 Tema y Objetivo de la clase</span>
+    </div>
+    <div class="act-card-body">
+      <div class="obj-box">
+        <div class="obj-box-label">TEMA</div>
+        <div class="obj-box-text" style="font-weight:700;font-size:1.05rem;">Clasificación de los Reportes Empresariales</div>
+      </div>
+      <div class="obj-box">
+        <div class="obj-box-label">OBJETIVO</div>
+        <div class="obj-box-text">Identificar y clasificar los tipos de reportes empresariales (administrativos, financieros y de inventario), reconociendo sus características, a quién van dirigidos y qué información contienen, para aplicar este conocimiento en la generación de reportes en contextos reales.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Saberes previos -->
+  <div class="act-card">
+    <div class="act-card-head">
+      <span class="time-chip">3–7 min</span>
+      <span class="act-name">💡 Saberes previos — Preguntas directas</span>
+    </div>
+    <div class="act-card-body">
+      <p class="act-desc">Lee cada pregunta en voz alta y pide a los estudiantes que respondan levantando la mano. No hay respuesta incorrecta — el objetivo es activar lo que ya saben.</p>
+      <div class="q-list">
+        <div class="q-item">
+          <div class="q-num">1</div>
+          <div class="q-text">¿Alguna vez has visto un documento en una tienda, empresa o institución que muestre información organizada? ¿Cómo era?</div>
+        </div>
+        <div class="q-item">
+          <div class="q-num">2</div>
+          <div class="q-text">¿Para qué crees que sirve un reporte en una empresa? ¿Quién lo usaría?</div>
+        </div>
+        <div class="q-item">
+          <div class="q-num">3</div>
+          <div class="q-text">¿Crees que todos los reportes de una empresa contienen el mismo tipo de información? ¿Por qué?</div>
+        </div>
+        <div class="q-item">
+          <div class="q-num">4</div>
+          <div class="q-text">Si trabajaras en La Sirena, ¿qué información necesitarías registrar cada día?</div>
+        </div>
+      </div>
+      <div class="mini-timer">
+        <span class="mt-label">⏱ TIEMPO</span>
+        <span class="mt-display" id="mt-1-1">07:00</span>
+        <button class="mt-btn green" onclick="startMini('mt-1-1',420)">▶ Iniciar</button>
+        <button class="mt-btn" onclick="stopMini('mt-1-1')">■ Stop</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /panel-1 -->
+
+<!-- ══════════════════════════════ PANEL 2 — CONSTRUCCIÓN ══════════════════════════════ -->
+<div class="panel" id="panel-2">
+
+  <!-- Etapa 1: Explicación docente -->
+  <div class="act-card">
+    <div class="act-card-head">
+      <span class="time-chip">7–30 min</span>
+      <span class="act-name">🖥️ Explicación — Clasificación de los reportes</span>
+    </div>
+    <div class="act-card-body">
+      <p class="act-desc">Presenta cada categoría con sus reportes. Haz clic en cada tarjeta para expandir la información. Usa ejemplos del contexto dominicano para conectar con la realidad de los estudiantes.</p>
+
+      <!-- CAT 1: ADMINISTRATIVOS -->
+      <div class="cat-section" style="--c:#3B82F6; border-color:rgba(59,130,246,.25);">
+        <div class="cat-header" style="background:linear-gradient(135deg,rgba(59,130,246,.12),transparent);">
+          <div class="cat-icon-box">🏢</div>
+          <div>
+            <div class="cat-num" style="color:#3B82F6;">CATEGORÍA 01</div>
+            <div class="cat-title" style="color:#3B82F6;">Reportes Administrativos</div>
+            <div class="cat-sub">Organización · Control · Recursos Humanos</div>
+          </div>
+        </div>
+        <div class="cat-body">
+          <p class="act-desc" style="margin-bottom:12px;">Son documentos que registran y controlan las actividades internas de la empresa. Apoyan la gestión del personal y el funcionamiento diario.</p>
+          <div class="report-cards">
+
+            <div class="r-card" style="--c:#3B82F6;">
+              <div class="r-card-top">
+                <div class="r-card-icon">📅</div>
+                <div>
+                  <div class="r-card-name">Reporte de Asistencia</div>
+                  <div class="r-card-type">ADMINISTRATIVO</div>
+                </div>
+              </div>
+              <div class="r-card-body">
+                <div class="info-block">
+                  <div class="info-label" style="color:#3B82F6;">👤 Dirigido a</div>
+                  <div class="info-text">Gerente de recursos humanos · Director de la institución · Departamento de nómina</div>
+                </div>
+                <div class="info-block">
+                  <div class="info-label" style="color:#3B82F6;">📝 Contiene</div>
+                  <ul class="info-list" style="--c:#3B82F6;">
+                    <li>Nombre del empleado o estudiante</li>
+                    <li>Días presentes y ausentes</li>
+                    <li>Fecha y período del reporte</li>
+                    <li>Total de horas o clases asistidas</li>
+                  </ul>
+                </div>
+                <div class="info-block">
+                  <div class="info-label" style="color:#3B82F6;">💼 Para qué sirve</div>
+                  <div class="info-text">Controlar ausentismo, calcular bonificaciones y tomar decisiones de personal.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="r-card" style="--c:#3B82F6;">
+              <div class="r-card-top">
+                <div class="r-card-icon">👥</div>
+                <div>
+                  <div class="r-card-name">Reporte de Empleados</div>
+                  <div class="r-card-type">ADMINISTRATIVO</div>
+                </div>
+              </div>
+              <div class="r-card-body">
+                <div class="info-block">
+                  <div class="info-label" style="color:#3B82F6;">👤 Dirigido a</div>
+                  <div class="info-text">Departamento de RRHH · Gerencia general · Auditorías laborales</div>
+                </div>
+                <div class="info-block">
+                  <div class="info-label" style="color:#3B82F6;">📝 Contiene</div>
+                  <ul class="info-list" style="--c:#3B82F6;">
+                    <li>Nombre, cédula y cargo del empleado</li>
+                    <li>Departamento y fecha de ingreso</li>
+                    <li>Salario y tipo de contrato</li>
+                    <li>Estado laboral (activo / inactivo)</li>
+                  </ul>
+                </div>
+                <div class="info-block">
+                  <div class="info-label" style="color:#3B82F6;">💼 Para qué sirve</div>
+                  <div class="info-text">Gestionar el personal, planificar turnos y cumplir obligaciones laborales.</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- CAT 2: FINANCIEROS -->
+      <div class="cat-section" style="--c:#10B981; border-color:rgba(16,185,129,.25);">
+        <div class="cat-header" style="background:linear-gradient(135deg,rgba(16,185,129,.12),transparent);">
+          <div class="cat-icon-box">💰</div>
+          <div>
+            <div class="cat-num" style="color:#10B981;">CATEGORÍA 02</div>
+            <div class="cat-title" style="color:#10B981;">Reportes Financieros o Comerciales</div>
+            <div class="cat-sub">Ingresos · Ventas · Rendimiento comercial</div>
+          </div>
+        </div>
+        <div class="cat-body">
+          <p class="act-desc" style="margin-bottom:12px;">Presentan información relacionada con dinero, ingresos y actividades comerciales. Permiten analizar si el negocio está generando ganancias o pérdidas.</p>
+          <div class="report-cards">
+
+            <div class="r-card" style="--c:#10B981;">
+              <div class="r-card-top">
+                <div class="r-card-icon">🛒</div>
+                <div>
+                  <div class="r-card-name">Reporte de Ventas</div>
+                  <div class="r-card-type">FINANCIERO / COMERCIAL</div>
+                </div>
+              </div>
+              <div class="r-card-body">
+                <div class="info-block">
+                  <div class="info-label" style="color:#10B981;">👤 Dirigido a</div>
+                  <div class="info-text">Gerente comercial · Dueño del negocio · Director financiero</div>
+                </div>
+                <div class="info-block">
+                  <div class="info-label" style="color:#10B981;">📝 Contiene</div>
+                  <ul class="info-list" style="--c:#10B981;">
+                    <li>Nombre del producto o servicio vendido</li>
+                    <li>Cantidad vendida y precio unitario</li>
+                    <li>Monto total por producto</li>
+                    <li>Período de las ventas</li>
+                  </ul>
+                </div>
+                <div class="info-block">
+                  <div class="info-label" style="color:#10B981;">💼 Para qué sirve</div>
+                  <div class="info-text">Identificar productos más vendidos y planificar estrategias comerciales.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="r-card" style="--c:#10B981;">
+              <div class="r-card-top">
+                <div class="r-card-icon">📈</div>
+                <div>
+                  <div class="r-card-name">Reporte de Ingresos</div>
+                  <div class="r-card-type">FINANCIERO / COMERCIAL</div>
+                </div>
+              </div>
+              <div class="r-card-body">
+                <div class="info-block">
+                  <div class="info-label" style="color:#10B981;">👤 Dirigido a</div>
+                  <div class="info-text">Director financiero · Contador · Junta directiva · Inversionistas</div>
+                </div>
+                <div class="info-block">
+                  <div class="info-label" style="color:#10B981;">📝 Contiene</div>
+                  <ul class="info-list" style="--c:#10B981;">
+                    <li>Fuentes de ingreso (ventas, servicios)</li>
+                    <li>Montos recibidos por período</li>
+                    <li>Gastos operativos y deducciones</li>
+                    <li>Ingreso neto (ganancia final)</li>
+                  </ul>
+                </div>
+                <div class="info-block">
+                  <div class="info-label" style="color:#10B981;">💼 Para qué sirve</div>
+                  <div class="info-text">Evaluar la rentabilidad del negocio y tomar decisiones de inversión.</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- CAT 3: INVENTARIO -->
+      <div class="cat-section" style="--c:#F59E0B; border-color:rgba(245,158,11,.25);">
+        <div class="cat-header" style="background:linear-gradient(135deg,rgba(245,158,11,.12),transparent);">
+          <div class="cat-icon-box">📦</div>
+          <div>
+            <div class="cat-num" style="color:#F59E0B;">CATEGORÍA 03</div>
+            <div class="cat-title" style="color:#F59E0B;">Reportes de Inventario o Logística</div>
+            <div class="cat-sub">Productos · Stock · Control de mercancías</div>
+          </div>
+        </div>
+        <div class="cat-body">
+          <p class="act-desc" style="margin-bottom:12px;">Muestran el control de productos, materiales y mercancías. Permiten saber cuánto hay en stock y cuándo reponer.</p>
+          <div class="report-cards">
+
+            <div class="r-card" style="--c:#F59E0B;">
+              <div class="r-card-top">
+                <div class="r-card-icon">📦</div>
+                <div>
+                  <div class="r-card-name">Reporte de Inventario</div>
+                  <div class="r-card-type">INVENTARIO / LOGÍSTICA</div>
+                </div>
+              </div>
+              <div class="r-card-body">
+                <div class="info-block">
+                  <div class="info-label" style="color:#F59E0B;">👤 Dirigido a</div>
+                  <div class="info-text">Encargado de almacén · Gerente de compras · Dueño del negocio</div>
+                </div>
+                <div class="info-block">
+                  <div class="info-label" style="color:#F59E0B;">📝 Contiene</div>
+                  <ul class="info-list" style="--c:#F59E0B;">
+                    <li>Nombre y código del producto</li>
+                    <li>Cantidad disponible en stock</li>
+                    <li>Precio unitario de cada producto</li>
+                    <li>Fecha de última actualización</li>
+                  </ul>
+                </div>
+                <div class="info-block">
+                  <div class="info-label" style="color:#F59E0B;">💼 Para qué sirve</div>
+                  <div class="info-text">Controlar existencias y planificar órdenes de compra con anticipación.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="r-card" style="--c:#F59E0B;">
+              <div class="r-card-top">
+                <div class="r-card-icon">🔄</div>
+                <div>
+                  <div class="r-card-name">Reporte de Entradas y Salidas</div>
+                  <div class="r-card-type">INVENTARIO / LOGÍSTICA</div>
+                </div>
+              </div>
+              <div class="r-card-body">
+                <div class="info-block">
+                  <div class="info-label" style="color:#F59E0B;">👤 Dirigido a</div>
+                  <div class="info-text">Gerente de operaciones · Encargado de logística · Auditores</div>
+                </div>
+                <div class="info-block">
+                  <div class="info-label" style="color:#F59E0B;">📝 Contiene</div>
+                  <ul class="info-list" style="--c:#F59E0B;">
+                    <li>Fecha de entrada o salida del producto</li>
+                    <li>Cantidad que entró (compra/recepción)</li>
+                    <li>Cantidad que salió (venta/uso)</li>
+                    <li>Stock resultante tras el movimiento</li>
+                  </ul>
+                </div>
+                <div class="info-block">
+                  <div class="info-label" style="color:#F59E0B;">💼 Para qué sirve</div>
+                  <div class="info-text">Rastrear todos los movimientos de productos y detectar irregularidades.</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Sample Reports -->
+      <h3 style="font-family:var(--font-head);font-size:1.1rem;font-weight:700;margin:24px 0 14px;color:var(--gold2);">🗂 Así se ve cada tipo de reporte — Encabezado · Detalle · Pie</h3>
+
+      <!-- Row 1: Ventas + Inventario -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;">
+
+        <!-- REPORTE DE VENTAS -->
+        <div style="border-radius:14px;overflow:hidden;border:2px solid #10B981;background:var(--bg);">
+          <!-- ENCABEZADO -->
+          <div style="background:linear-gradient(135deg,#0B3325,#0d4030);padding:14px 18px;border-bottom:2px solid #10B981;">
+            <div style="font-family:var(--font-mono);font-size:.65rem;color:rgba(16,185,129,.6);letter-spacing:2px;margin-bottom:6px;">📋 ENCABEZADO</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.88rem;">
+              <div><span style="color:rgba(16,185,129,.7);font-size:.7rem;display:block;">Empresa</span><span style="color:#fff;font-weight:600;">Colmado El Progreso</span></div>
+              <div><span style="color:rgba(16,185,129,.7);font-size:.7rem;display:block;">Tipo de reporte</span><span style="color:#fff;font-weight:600;">Reporte de Ventas</span></div>
+              <div><span style="color:rgba(16,185,129,.7);font-size:.7rem;display:block;">Fecha</span><span style="color:#ccc;">31/01/2025</span></div>
+              <div><span style="color:rgba(16,185,129,.7);font-size:.7rem;display:block;">Período</span><span style="color:#ccc;">Enero 2025</span></div>
+            </div>
+          </div>
+          <!-- DETALLE -->
+          <div style="border-bottom:2px solid #10B981;">
+            <div style="background:rgba(16,185,129,.08);padding:6px 18px;font-family:var(--font-mono);font-size:.62rem;color:#10B981;letter-spacing:2px;">📊 DETALLE</div>
+            <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
+              <thead>
+                <tr style="background:rgba(16,185,129,.12);">
+                  <th style="padding:8px 14px;text-align:left;color:#10B981;font-family:var(--font-mono);font-size:.7rem;border-bottom:1px solid rgba(16,185,129,.2);">PRODUCTO</th>
+                  <th style="padding:8px 14px;text-align:center;color:#10B981;font-family:var(--font-mono);font-size:.7rem;border-bottom:1px solid rgba(16,185,129,.2);">CANTIDAD</th>
+                  <th style="padding:8px 14px;text-align:right;color:#10B981;font-family:var(--font-mono);font-size:.7rem;border-bottom:1px solid rgba(16,185,129,.2);">MONTO (RD$)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom:1px solid rgba(255,255,255,.05);"><td style="padding:8px 14px;color:#ccc;">Arroz 5 lbs</td><td style="padding:8px 14px;text-align:center;color:#ccc;">120</td><td style="padding:8px 14px;text-align:right;color:#ccc;">14,400</td></tr>
+                <tr style="background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.05);"><td style="padding:8px 14px;color:#ccc;">Aceite 1 lt</td><td style="padding:8px 14px;text-align:center;color:#ccc;">85</td><td style="padding:8px 14px;text-align:right;color:#ccc;">17,000</td></tr>
+                <tr style="border-bottom:1px solid rgba(255,255,255,.05);"><td style="padding:8px 14px;color:#ccc;">Azúcar 2 lbs</td><td style="padding:8px 14px;text-align:center;color:#ccc;">200</td><td style="padding:8px 14px;text-align:right;color:#ccc;">12,000</td></tr>
+                <tr style="border-bottom:1px solid rgba(16,185,129,.2);"><td style="padding:8px 14px;color:#ccc;">Habichuelas 1 lb</td><td style="padding:8px 14px;text-align:center;color:#ccc;">95</td><td style="padding:8px 14px;text-align:right;color:#ccc;">8,550</td></tr>
+                <tr style="background:rgba(16,185,129,.06);"><td style="padding:8px 14px;color:#10B981;font-weight:700;" colspan="2">TOTAL VENDIDO</td><td style="padding:8px 14px;text-align:right;color:#10B981;font-weight:700;">51,950</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- PIE -->
+          <div style="background:rgba(16,185,129,.04);padding:12px 18px;">
+            <div style="font-family:var(--font-mono);font-size:.62rem;color:#10B981;letter-spacing:2px;margin-bottom:8px;">📎 PIE</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.82rem;">
+              <div><span style="color:rgba(16,185,129,.7);font-size:.7rem;display:block;">Observación</span><span style="color:#ccc;">Período con alto volumen de ventas</span></div>
+              <div><span style="color:rgba(16,185,129,.7);font-size:.7rem;display:block;">Elaborado por</span><span style="color:#ccc;">Encargado de ventas</span></div>
+              <div><span style="color:rgba(16,185,129,.7);font-size:.7rem;display:block;">Aprobado por</span><span style="color:#ccc;">Gerente general</span></div>
+              <div><span style="color:rgba(16,185,129,.7);font-size:.7rem;display:block;">Firma</span><span style="color:#555;font-style:italic;">_______________</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- REPORTE DE INVENTARIO -->
+        <div style="border-radius:14px;overflow:hidden;border:2px solid #F59E0B;background:var(--bg);">
+          <!-- ENCABEZADO -->
+          <div style="background:linear-gradient(135deg,#3D2800,#4a3200);padding:14px 18px;border-bottom:2px solid #F59E0B;">
+            <div style="font-family:var(--font-mono);font-size:.65rem;color:rgba(245,158,11,.6);letter-spacing:2px;margin-bottom:6px;">📋 ENCABEZADO</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.88rem;">
+              <div><span style="color:rgba(245,158,11,.7);font-size:.7rem;display:block;">Empresa</span><span style="color:#fff;font-weight:600;">Tienda Ropa Moderna</span></div>
+              <div><span style="color:rgba(245,158,11,.7);font-size:.7rem;display:block;">Tipo de reporte</span><span style="color:#fff;font-weight:600;">Reporte de Inventario</span></div>
+              <div><span style="color:rgba(245,158,11,.7);font-size:.7rem;display:block;">Fecha</span><span style="color:#ccc;">31/01/2025</span></div>
+              <div><span style="color:rgba(245,158,11,.7);font-size:.7rem;display:block;">Almacén</span><span style="color:#ccc;">Principal</span></div>
+            </div>
+          </div>
+          <!-- DETALLE -->
+          <div style="border-bottom:2px solid #F59E0B;">
+            <div style="background:rgba(245,158,11,.08);padding:6px 18px;font-family:var(--font-mono);font-size:.62rem;color:#F59E0B;letter-spacing:2px;">📊 DETALLE</div>
+            <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
+              <thead>
+                <tr style="background:rgba(245,158,11,.12);">
+                  <th style="padding:8px 14px;text-align:left;color:#F59E0B;font-family:var(--font-mono);font-size:.7rem;border-bottom:1px solid rgba(245,158,11,.2);">PRODUCTO</th>
+                  <th style="padding:8px 14px;text-align:center;color:#F59E0B;font-family:var(--font-mono);font-size:.7rem;border-bottom:1px solid rgba(245,158,11,.2);">STOCK</th>
+                  <th style="padding:8px 14px;text-align:right;color:#F59E0B;font-family:var(--font-mono);font-size:.7rem;border-bottom:1px solid rgba(245,158,11,.2);">P. UNITARIO</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom:1px solid rgba(255,255,255,.05);"><td style="padding:8px 14px;color:#ccc;">Camisa blanca</td><td style="padding:8px 14px;text-align:center;color:#ccc;">45</td><td style="padding:8px 14px;text-align:right;color:#ccc;">RD$ 850</td></tr>
+                <tr style="background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.05);"><td style="padding:8px 14px;color:#ccc;">Pantalón negro</td><td style="padding:8px 14px;text-align:center;color:#ccc;">28</td><td style="padding:8px 14px;text-align:right;color:#ccc;">RD$ 1,200</td></tr>
+                <tr style="border-bottom:1px solid rgba(255,255,255,.05);"><td style="padding:8px 14px;color:#ccc;">Zapatos sport</td><td style="padding:8px 14px;text-align:center;color:#ccc;">15</td><td style="padding:8px 14px;text-align:right;color:#ccc;">RD$ 2,500</td></tr>
+                <tr style="border-bottom:1px solid rgba(245,158,11,.2);"><td style="padding:8px 14px;color:#ccc;">Vestido floral</td><td style="padding:8px 14px;text-align:center;color:#ccc;">32</td><td style="padding:8px 14px;text-align:right;color:#ccc;">RD$ 1,800</td></tr>
+                <tr style="background:rgba(245,158,11,.06);"><td style="padding:8px 14px;color:#F59E0B;font-weight:700;" colspan="2">TOTAL EN STOCK</td><td style="padding:8px 14px;text-align:right;color:#F59E0B;font-weight:700;">120 unidades</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- PIE -->
+          <div style="background:rgba(245,158,11,.04);padding:12px 18px;">
+            <div style="font-family:var(--font-mono);font-size:.62rem;color:#F59E0B;letter-spacing:2px;margin-bottom:8px;">📎 PIE</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.82rem;">
+              <div><span style="color:rgba(245,158,11,.7);font-size:.7rem;display:block;">Observación</span><span style="color:#ccc;">Zapatos con stock bajo — reponer</span></div>
+              <div><span style="color:rgba(245,158,11,.7);font-size:.7rem;display:block;">Elaborado por</span><span style="color:#ccc;">Encargado de almacén</span></div>
+              <div><span style="color:rgba(245,158,11,.7);font-size:.7rem;display:block;">Aprobado por</span><span style="color:#ccc;">Gerente de compras</span></div>
+              <div><span style="color:rgba(245,158,11,.7);font-size:.7rem;display:block;">Firma</span><span style="color:#555;font-style:italic;">_______________</span></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Row 2: Asistencia centrada -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;">
+
+        <!-- REPORTE DE ASISTENCIA -->
+        <div style="border-radius:14px;overflow:hidden;border:2px solid #3B82F6;background:var(--bg);">
+          <!-- ENCABEZADO -->
+          <div style="background:linear-gradient(135deg,#1E3A5F,#1a3356);padding:14px 18px;border-bottom:2px solid #3B82F6;">
+            <div style="font-family:var(--font-mono);font-size:.65rem;color:rgba(59,130,246,.6);letter-spacing:2px;margin-bottom:6px;">📋 ENCABEZADO</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.88rem;">
+              <div><span style="color:rgba(59,130,246,.7);font-size:.7rem;display:block;">Institución</span><span style="color:#fff;font-weight:600;">Politécnico NSA</span></div>
+              <div><span style="color:rgba(59,130,246,.7);font-size:.7rem;display:block;">Tipo de reporte</span><span style="color:#fff;font-weight:600;">Reporte de Asistencia</span></div>
+              <div><span style="color:rgba(59,130,246,.7);font-size:.7rem;display:block;">Fecha</span><span style="color:#ccc;">31/01/2025</span></div>
+              <div><span style="color:rgba(59,130,246,.7);font-size:.7rem;display:block;">Período</span><span style="color:#ccc;">Enero 2025</span></div>
+            </div>
+          </div>
+          <!-- DETALLE -->
+          <div style="border-bottom:2px solid #3B82F6;">
+            <div style="background:rgba(59,130,246,.08);padding:6px 18px;font-family:var(--font-mono);font-size:.62rem;color:#3B82F6;letter-spacing:2px;">📊 DETALLE</div>
+            <table style="width:100%;border-collapse:collapse;font-size:.9rem;">
+              <thead>
+                <tr style="background:rgba(59,130,246,.12);">
+                  <th style="padding:8px 14px;text-align:left;color:#3B82F6;font-family:var(--font-mono);font-size:.7rem;border-bottom:1px solid rgba(59,130,246,.2);">NOMBRE EMPLEADO</th>
+                  <th style="padding:8px 14px;text-align:center;color:#3B82F6;font-family:var(--font-mono);font-size:.7rem;border-bottom:1px solid rgba(59,130,246,.2);">DÍAS PRESENTES</th>
+                  <th style="padding:8px 14px;text-align:center;color:#3B82F6;font-family:var(--font-mono);font-size:.7rem;border-bottom:1px solid rgba(59,130,246,.2);">DÍAS AUSENTES</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom:1px solid rgba(255,255,255,.05);"><td style="padding:8px 14px;color:#ccc;">María Pérez</td><td style="padding:8px 14px;text-align:center;color:#4ADE80;font-weight:600;">22</td><td style="padding:8px 14px;text-align:center;color:#f87171;">1</td></tr>
+                <tr style="background:rgba(255,255,255,.02);border-bottom:1px solid rgba(255,255,255,.05);"><td style="padding:8px 14px;color:#ccc;">Carlos López</td><td style="padding:8px 14px;text-align:center;color:#4ADE80;font-weight:600;">20</td><td style="padding:8px 14px;text-align:center;color:#f87171;">3</td></tr>
+                <tr style="border-bottom:1px solid rgba(255,255,255,.05);"><td style="padding:8px 14px;color:#ccc;">Ana Rodríguez</td><td style="padding:8px 14px;text-align:center;color:#4ADE80;font-weight:600;">23</td><td style="padding:8px 14px;text-align:center;color:#4ADE80;">0</td></tr>
+                <tr style="border-bottom:1px solid rgba(59,130,246,.2);"><td style="padding:8px 14px;color:#ccc;">Luis Martínez</td><td style="padding:8px 14px;text-align:center;color:#4ADE80;font-weight:600;">19</td><td style="padding:8px 14px;text-align:center;color:#f87171;">4</td></tr>
+                <tr style="background:rgba(59,130,246,.06);"><td style="padding:8px 14px;color:#3B82F6;font-weight:700;" colspan="3">Total días laborables del período: 23</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- PIE -->
+          <div style="background:rgba(59,130,246,.04);padding:12px 18px;">
+            <div style="font-family:var(--font-mono);font-size:.62rem;color:#3B82F6;letter-spacing:2px;margin-bottom:8px;">📎 PIE</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.82rem;">
+              <div><span style="color:rgba(59,130,246,.7);font-size:.7rem;display:block;">Observación</span><span style="color:#ccc;">Luis Martínez: ausencias injustificadas</span></div>
+              <div><span style="color:rgba(59,130,246,.7);font-size:.7rem;display:block;">Elaborado por</span><span style="color:#ccc;">Depto. Recursos Humanos</span></div>
+              <div><span style="color:rgba(59,130,246,.7);font-size:.7rem;display:block;">Aprobado por</span><span style="color:#ccc;">Director General</span></div>
+              <div><span style="color:rgba(59,130,246,.7);font-size:.7rem;display:block;">Firma</span><span style="color:#555;font-style:italic;">_______________</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Legend card -->
+        <div style="border-radius:14px;border:1px solid rgba(255,255,255,.08);background:var(--dark2);padding:22px 24px;display:flex;flex-direction:column;justify-content:center;gap:20px;">
+          <div style="font-family:var(--font-head);font-size:1rem;font-weight:700;color:var(--gold2);margin-bottom:4px;">🏗️ Las 3 partes de todo reporte</div>
+          <div style="display:flex;align-items:flex-start;gap:14px;">
+            <div style="width:42px;height:42px;border-radius:10px;background:rgba(200,160,0,.15);border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">📋</div>
+            <div><div style="font-family:var(--font-head);font-weight:700;color:var(--gold2);font-size:.95rem;">ENCABEZADO</div><div style="font-size:.85rem;color:var(--muted);margin-top:3px;">Identifica quién emite el reporte, el tipo, la fecha y el período. Da contexto al documento.</div></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:14px;">
+            <div style="width:42px;height:42px;border-radius:10px;background:rgba(59,130,246,.15);border:2px solid #3B82F6;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">📊</div>
+            <div><div style="font-family:var(--font-head);font-weight:700;color:#5BC0F8;font-size:.95rem;">DETALLE</div><div style="font-size:.85rem;color:var(--muted);margin-top:3px;">Es el cuerpo del reporte. Contiene la tabla con todos los datos organizados en filas y columnas.</div></div>
+          </div>
+          <div style="display:flex;align-items:flex-start;gap:14px;">
+            <div style="width:42px;height:42px;border-radius:10px;background:rgba(167,139,250,.15);border:2px solid #A78BFA;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;">📎</div>
+            <div><div style="font-family:var(--font-head);font-weight:700;color:#A78BFA;font-size:.95rem;">PIE</div><div style="font-size:.85rem;color:var(--muted);margin-top:3px;">Cierra el documento con observaciones, quién lo elaboró, quién lo aprobó y la firma de validez.</div></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Tabla comparativa -->
+      <h3 style="font-family:var(--font-head);font-size:1rem;font-weight:700;margin:20px 0 8px;color:var(--gold2);">📊 Tabla comparativa — Los 3 tipos</h3>
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>¿Qué registra?</th>
+            <th>¿A quién va dirigido?</th>
+            <th>Objetivo principal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="ct-label"><span class="ct-dot" style="background:#3B82F6"></span>Administrativo</span></td>
+            <td>Personal, asistencia, organización interna</td>
+            <td>Gerente RRHH, Director</td>
+            <td>Controlar y gestionar el talento humano</td>
+          </tr>
+          <tr>
+            <td><span class="ct-label"><span class="ct-dot" style="background:#10B981"></span>Financiero</span></td>
+            <td>Ventas, ingresos, movimientos de dinero</td>
+            <td>Director financiero, Contador</td>
+            <td>Analizar rentabilidad y rendimiento</td>
+          </tr>
+          <tr>
+            <td><span class="ct-label"><span class="ct-dot" style="background:#F59E0B"></span>Inventario</span></td>
+            <td>Productos, stock, entradas y salidas</td>
+            <td>Encargado almacén, Gerente compras</td>
+            <td>Controlar existencias y mercancías</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="mini-timer">
+        <span class="mt-label">⏱ TIEMPO</span>
+        <span class="mt-display" id="mt-2-0">23:00</span>
+        <button class="mt-btn green" onclick="startMini('mt-2-0',1380)">▶ Iniciar</button>
+        <button class="mt-btn" onclick="stopMini('mt-2-0')">■ Stop</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Etapa 2: Cuestionario -->
+  <div class="act-card">
+    <div class="act-card-head">
+      <span class="time-chip">30–40 min</span>
+      <span class="act-name">📝 Actividad — Cuestionario de opción múltiple</span>
+    </div>
+    <div class="act-card-body">
+      <p class="act-desc">Responde cada pregunta de forma individual. Lee bien el enunciado antes de seleccionar tu opción.</p>
+
+      <div class="quiz-wrap">
+        <div class="quiz-progress-bar">
+          <span class="qp-label">Progreso: <span id="q-prog">0 / 10</span></span>
+          <span class="qp-score">Puntos: <span id="q-score">0</span></span>
+        </div>
+
+        <!-- Q1 -->
+        <div class="quiz-q-card" id="qc-1">
+          <div class="quiz-q-text">1. ¿Cuál de los siguientes es un ejemplo de reporte administrativo?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="qAnswer(1,'A')"><span class="quiz-opt-letter">A</span>Reporte de ventas del mes de enero</button>
+            <button class="quiz-opt" onclick="qAnswer(1,'B')"><span class="quiz-opt-letter">B</span>Reporte de asistencia del personal</button>
+            <button class="quiz-opt" onclick="qAnswer(1,'C')"><span class="quiz-opt-letter">C</span>Reporte de inventario de productos</button>
+          </div>
+          <div class="quiz-feedback" id="qf-1"></div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="quiz-q-card" id="qc-2">
+          <div class="quiz-q-text">2. El dueño de una ferretería quiere saber cuántos clavos, tornillos y pinturas le quedan en el almacén. ¿Qué reporte necesita?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="qAnswer(2,'A')"><span class="quiz-opt-letter">A</span>Reporte de ingresos</button>
+            <button class="quiz-opt" onclick="qAnswer(2,'B')"><span class="quiz-opt-letter">B</span>Reporte de empleados</button>
+            <button class="quiz-opt" onclick="qAnswer(2,'C')"><span class="quiz-opt-letter">C</span>Reporte de inventario</button>
+          </div>
+          <div class="quiz-feedback" id="qf-2"></div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="quiz-q-card" id="qc-3">
+          <div class="quiz-q-text">3. ¿A quién va dirigido principalmente un reporte de ingresos?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="qAnswer(3,'A')"><span class="quiz-opt-letter">A</span>Al director financiero o contador</button>
+            <button class="quiz-opt" onclick="qAnswer(3,'B')"><span class="quiz-opt-letter">B</span>Al encargado de limpieza</button>
+            <button class="quiz-opt" onclick="qAnswer(3,'C')"><span class="quiz-opt-letter">C</span>Al vigilante de la empresa</button>
+          </div>
+          <div class="quiz-feedback" id="qf-3"></div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="quiz-q-card" id="qc-4">
+          <div class="quiz-q-text">4. ¿Cuál información NO pertenece a un reporte de ventas?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="qAnswer(4,'A')"><span class="quiz-opt-letter">A</span>Nombre del producto vendido</button>
+            <button class="quiz-opt" onclick="qAnswer(4,'B')"><span class="quiz-opt-letter">B</span>Cantidad vendida y monto total</button>
+            <button class="quiz-opt" onclick="qAnswer(4,'C')"><span class="quiz-opt-letter">C</span>Días de ausencia del empleado</button>
+          </div>
+          <div class="quiz-feedback" id="qf-4"></div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="quiz-q-card" id="qc-5">
+          <div class="quiz-q-text">5. El director del PNSA quiere saber qué maestros llegaron tarde este mes. ¿Qué tipo de reporte necesita?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="qAnswer(5,'A')"><span class="quiz-opt-letter">A</span>Reporte administrativo</button>
+            <button class="quiz-opt" onclick="qAnswer(5,'B')"><span class="quiz-opt-letter">B</span>Reporte de inventario</button>
+            <button class="quiz-opt" onclick="qAnswer(5,'C')"><span class="quiz-opt-letter">C</span>Reporte financiero</button>
+          </div>
+          <div class="quiz-feedback" id="qf-5"></div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="quiz-q-card" id="qc-6">
+          <div class="quiz-q-text">6. Un reporte muestra: producto, cantidad disponible y precio unitario. ¿A qué categoría pertenece?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="qAnswer(6,'A')"><span class="quiz-opt-letter">A</span>Reporte financiero</button>
+            <button class="quiz-opt" onclick="qAnswer(6,'B')"><span class="quiz-opt-letter">B</span>Reporte de inventario</button>
+            <button class="quiz-opt" onclick="qAnswer(6,'C')"><span class="quiz-opt-letter">C</span>Reporte administrativo</button>
+          </div>
+          <div class="quiz-feedback" id="qf-6"></div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="quiz-q-card" id="qc-7">
+          <div class="quiz-q-text">7. ¿Cuál es la diferencia principal entre el reporte de ventas y el reporte de ingresos?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="qAnswer(7,'A')"><span class="quiz-opt-letter">A</span>No hay diferencia, son el mismo reporte</button>
+            <button class="quiz-opt" onclick="qAnswer(7,'B')"><span class="quiz-opt-letter">B</span>Ventas registra los productos vendidos; ingresos muestra las ganancias netas y fuentes de dinero</button>
+            <button class="quiz-opt" onclick="qAnswer(7,'C')"><span class="quiz-opt-letter">C</span>Ventas es para almacén; ingresos es para RRHH</button>
+          </div>
+          <div class="quiz-feedback" id="qf-7"></div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="quiz-q-card" id="qc-8">
+          <div class="quiz-q-text">8. En la próxima clase van a generar un Reporte de Ventas. ¿Qué campos DEBEN incluir en el detalle?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="qAnswer(8,'A')"><span class="quiz-opt-letter">A</span>Nombre del empleado, días presentes y ausentes</button>
+            <button class="quiz-opt" onclick="qAnswer(8,'B')"><span class="quiz-opt-letter">B</span>Producto, cantidad vendida y monto total</button>
+            <button class="quiz-opt" onclick="qAnswer(8,'C')"><span class="quiz-opt-letter">C</span>Código de producto, stock disponible y precio unitario</button>
+          </div>
+          <div class="quiz-feedback" id="qf-8"></div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="quiz-q-card" id="qc-9">
+          <div class="quiz-q-text">9. ¿Cuál de los siguientes reportes usaría el encargado de logística de un supermercado para saber cuántos productos entraron y salieron del almacén?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="qAnswer(9,'A')"><span class="quiz-opt-letter">A</span>Reporte de asistencia</button>
+            <button class="quiz-opt" onclick="qAnswer(9,'B')"><span class="quiz-opt-letter">B</span>Reporte de ingresos</button>
+            <button class="quiz-opt" onclick="qAnswer(9,'C')"><span class="quiz-opt-letter">C</span>Reporte de entradas y salidas</button>
+          </div>
+          <div class="quiz-feedback" id="qf-9"></div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="quiz-q-card" id="qc-10">
+          <div class="quiz-q-text">10. Un banco necesita un informe que muestre todos los empleados activos, sus cargos y sus salarios. ¿Qué tipo de reporte es?</div>
+          <div class="quiz-opts">
+            <button class="quiz-opt" onclick="qAnswer(10,'A')"><span class="quiz-opt-letter">A</span>Reporte de empleados (administrativo)</button>
+            <button class="quiz-opt" onclick="qAnswer(10,'B')"><span class="quiz-opt-letter">B</span>Reporte de ingresos (financiero)</button>
+            <button class="quiz-opt" onclick="qAnswer(10,'C')"><span class="quiz-opt-letter">C</span>Reporte de inventario (logística)</button>
+          </div>
+          <div class="quiz-feedback" id="qf-10"></div>
+        </div>
+
+        <!-- PDF button — shown after all answered -->
+        <div id="pdf-btn-wrap" style="display:none;padding:20px 40px;background:var(--dark3);border-top:1px solid var(--border);">
+          <button onclick="generateQuizPDF()" style="background:linear-gradient(135deg,var(--red2),#5a0000);border:2px solid var(--red);border-radius:12px;color:#fff;cursor:pointer;font-family:var(--font-head);font-size:1.1rem;font-weight:700;padding:14px 32px;transition:all .2s;"
+            onmouseover="this.style.background='var(--red)'" onmouseout="this.style.background='linear-gradient(135deg,var(--red2),#5a0000)'">
+            📄 Descargar PDF de resultados
+          </button>
+        </div>
+
+      </div><!-- /quiz-wrap -->
+
+      <div class="mini-timer">
+        <span class="mt-label">⏱ TIEMPO</span>
+        <span class="mt-display" id="mt-2-1">10:00</span>
+        <button class="mt-btn green" onclick="startMini('mt-2-1',600)">▶ Iniciar</button>
+        <button class="mt-btn" onclick="stopMini('mt-2-1')">■ Stop</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /panel-2 -->
+
+<!-- ══════════════════════════════ PANEL 3 — CONSOLIDACIÓN ══════════════════════════════ -->
+<div class="panel" id="panel-3">
+
+  <!-- Cierre -->
+  <div class="act-card">
+    <div class="act-card-head">
+      <span class="time-chip">46–50 min</span>
+      <span class="act-name">🏁 Cierre — Preguntas directas de metacognición</span>
+    </div>
+    <div class="act-card-body">
+      <p class="act-desc">Lee cada pregunta en voz alta. Elige un estudiante diferente para responder cada una. El objetivo es que reflexionen sobre lo aprendido y lo conecten con la próxima clase.</p>
+      <div class="q-list">
+        <div class="q-item">
+          <div class="q-num">1</div>
+          <div class="q-text">¿Qué diferencia encontraste hoy entre los tres tipos de reportes que vimos?</div>
+        </div>
+        <div class="q-item">
+          <div class="q-num">2</div>
+          <div class="q-text">¿Qué aprendiste hoy que no sabías antes sobre cómo las empresas organizan su información?</div>
+        </div>
+      </div>
+      <div class="mini-timer">
+        <span class="mt-label">⏱ TIEMPO</span>
+        <span class="mt-display" id="mt-3-1">04:00</span>
+        <button class="mt-btn green" onclick="startMini('mt-3-1',240)">▶ Iniciar</button>
+        <button class="mt-btn" onclick="stopMini('mt-3-1')">■ Stop</button>
+      </div>
+
+      <!-- Verificación del objetivo -->
+      <h3 style="font-family:var(--font-head);font-size:1rem;font-weight:700;margin:22px 0 10px;color:var(--gold2);">✅ Verificación del cumplimiento del objetivo</h3>
+      <table class="chk-table" id="chk-table">
+        <thead>
+          <tr>
+            <th>Indicador</th>
+            <th class="th-l">✅ Logrado</th>
+            <th class="th-p">⚠ En proceso</th>
+            <th class="th-n">❌ No logrado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="chk-ind-name" style="color:#3B82F6;">1. Los estudiantes identificaron y clasificaron los tres tipos de reportes</div>
+              <div class="chk-ind-sub">Administrativo, financiero e inventario</div>
+            </td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setChk(1,'L',this)">✅<br>Logrado</button></td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setChk(1,'P',this)">⚠️<br>En proceso</button></td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setChk(1,'N',this)">❌<br>No logrado</button></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="chk-ind-name" style="color:#10B981;">2. Los estudiantes reconocieron a quién va dirigido cada tipo de reporte y qué información contiene</div>
+              <div class="chk-ind-sub">Evidenciado en el cuestionario y la discusión</div>
+            </td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setChk(2,'L',this)">✅<br>Logrado</button></td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setChk(2,'P',this)">⚠️<br>En proceso</button></td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setChk(2,'N',this)">❌<br>No logrado</button></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="chk-ind-name" style="color:var(--gold2);">3. Los estudiantes conectaron los tipos de reportes con situaciones reales del entorno empresarial</div>
+              <div class="chk-ind-sub">Reflexión final y pregunta de cierre</div>
+            </td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setChk(3,'L',this)">✅<br>Logrado</button></td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setChk(3,'P',this)">⚠️<br>En proceso</button></td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setChk(3,'N',this)">❌<br>No logrado</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="chk-score-row">
+        <div>
+          <div class="chk-score-label">CUMPLIMIENTO DEL OBJETIVO</div>
+          <div class="chk-score-msg" id="chk-msg">Selecciona un nivel en cada indicador</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="chk-score-val" id="chk-pct">— %</div>
+        </div>
+      </div>
+      <div class="chk-bar-wrap"><div class="chk-bar" id="chk-bar" style="width:0%"></div></div>
+    </div>
+  </div>
+
+</div><!-- /panel-3 -->
+
+<!-- ══════════════════════════════ PANEL 4 — EVALUACIÓN ══════════════════════════════ -->
+<div class="panel" id="panel-4">
+
+  <div class="act-card">
+    <div class="act-card-head">
+      <span class="act-name">📋 Escala de Valoración — Act. 6.3.4</span>
+    </div>
+    <div class="act-card-body">
+      <div class="obj-box" style="margin-bottom:18px;">
+        <div class="obj-box-label">OBJETIVO</div>
+        <div class="obj-box-text">Identificar y clasificar los tipos de reportes empresariales, reconociendo sus características, a quién van dirigidos y qué información contienen, para aplicar este conocimiento en la generación de reportes en contextos reales.</div>
+      </div>
+
+      <p style="font-size:.9rem;color:var(--muted);margin-bottom:14px;">Selecciona el nivel de desempeño para cada indicador:</p>
+
+      <table class="eval-table" id="eval-table">
+        <thead>
+          <tr>
+            <th style="width:42%;">Indicador</th>
+            <th style="background:#1A3A1A;color:var(--green2);">✅ Logrado<br><span style="font-size:.65rem;opacity:.8;">0.50 pts</span></th>
+            <th style="background:#3D2800;color:var(--logistic);">⚠ Bueno<br><span style="font-size:.65rem;opacity:.8;">0.37 pts</span></th>
+            <th style="background:#2a2000;color:#FBD16A;">⚡ Suficiente<br><span style="font-size:.65rem;opacity:.8;">0.25 pts</span></th>
+            <th style="background:var(--red2);color:#ff8a8a;">❌ Insuficiente<br><span style="font-size:.65rem;opacity:.8;">0 pts</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <div class="ind-name" style="color:#3B82F6;">1. Participación activa</div>
+              <div class="ind-ctx">Inicio — Saberes previos</div>
+              <div style="font-size:.8rem;color:#aaa;margin-top:5px;">Participa en las preguntas de saberes previos con ideas claras y pertinentes sobre el uso de reportes en empresas.</div>
+            </td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setEval(1,'L',this)">✅<br>Logrado</button></td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setEval(1,'B',this)">⚠<br>Bueno</button></td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setEval(1,'S',this)">⚡<br>Suficiente</button></td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setEval(1,'N',this)">❌<br>Insuficiente</button></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="ind-name" style="color:#10B981;">2. Clasificación de reportes</div>
+              <div class="ind-ctx">Desarrollo — Cuestionario</div>
+              <div style="font-size:.8rem;color:#aaa;margin-top:5px;">Identifica correctamente los tres tipos de reportes y los distingue según sus características en el cuestionario.</div>
+            </td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setEval(2,'L',this)">✅<br>Logrado</button></td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setEval(2,'B',this)">⚠<br>Bueno</button></td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setEval(2,'S',this)">⚡<br>Suficiente</button></td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setEval(2,'N',this)">❌<br>Insuficiente</button></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="ind-name" style="color:var(--logistic);">3. Identificación de campos por tipo</div>
+              <div class="ind-ctx">Desarrollo — Cuestionario (Q8)</div>
+              <div style="font-size:.8rem;color:#aaa;margin-top:5px;">Reconoce qué información debe contener cada tipo de reporte y justifica su selección correctamente.</div>
+            </td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setEval(3,'L',this)">✅<br>Logrado</button></td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setEval(3,'B',this)">⚠<br>Bueno</button></td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setEval(3,'S',this)">⚡<br>Suficiente</button></td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setEval(3,'N',this)">❌<br>Insuficiente</button></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="ind-name" style="color:var(--purple);">4. Destinatario del reporte</div>
+              <div class="ind-ctx">Desarrollo — Cuestionario + discusión</div>
+              <div style="font-size:.8rem;color:#aaa;margin-top:5px;">Identifica a quién va dirigido cada tipo de reporte y explica por qué esa persona lo necesita.</div>
+            </td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setEval(4,'L',this)">✅<br>Logrado</button></td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setEval(4,'B',this)">⚠<br>Bueno</button></td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setEval(4,'S',this)">⚡<br>Suficiente</button></td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setEval(4,'N',this)">❌<br>Insuficiente</button></td>
+          </tr>
+          <tr>
+            <td>
+              <div class="ind-name" style="color:var(--gold2);">5. Conexión con contexto real</div>
+              <div class="ind-ctx">Cierre — Preguntas de metacognición</div>
+              <div style="font-size:.8rem;color:#aaa;margin-top:5px;">Relaciona los tipos de reportes con empresas e instituciones reales de su entorno y anticipa su aplicación en la próxima clase.</div>
+            </td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setEval(5,'L',this)">✅<br>Logrado</button></td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setEval(5,'B',this)">⚠<br>Bueno</button></td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setEval(5,'S',this)">⚡<br>Suficiente</button></td>
+            <td style="text-align:center;"><button class="lvl-btn" onclick="setEval(5,'N',this)">❌<br>Insuficiente</button></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="eval-total-row">
+        <div>
+          <div class="eval-total-label">PUNTUACIÓN TOTAL</div>
+          <div class="eval-total-msg" id="eval-msg">Selecciona un nivel en cada indicador</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="eval-total-pct" id="eval-total">— / 2.50</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /panel-4 -->
+
+<!-- ── FLOAT TIMER ── -->
+<div id="float-timer" onclick="closeFloat()">
+  <div style="font-family:var(--font-mono);font-size:.65rem;color:var(--gold);letter-spacing:2px;margin-bottom:4px;">⏱ TIEMPO RESTANTE</div>
+  <div id="float-timer-display">00:00</div>
+  <div id="float-timer-label"></div>
+  <div id="float-timer-sub">clic para cerrar</div>
+</div>
+
+<!-- ── REMOTE HUD ── -->
+<div id="remote-hud"></div>
+
+<script>
+// ── TABS ─────────────────────────────────────────────────────────
+var currentTab = 1;
+function switchTab(i) {
+  currentTab = i;
+  document.querySelectorAll('.panel').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
+  document.getElementById('panel-'+i).classList.add('active');
+  document.getElementById('tab-'+i).classList.add('active');
+  window.scrollTo({ top:0, behavior:'smooth' });
+}
+
+// ── GLOBAL TIMER ─────────────────────────────────────────────────
+var globalSecs = 3000, globalIv = null;
+function fmtTime(s) {
+  var m = Math.floor(Math.abs(s)/60), sec = Math.abs(s)%60;
+  return (s<0?'-':'') + String(m).padStart(2,'0') + ':' + String(sec).padStart(2,'0');
+}
+function updateGlobalClock() {
+  var el = document.getElementById('global-clock');
+  el.textContent = fmtTime(globalSecs);
+  el.style.color = globalSecs <= 60 && globalSecs > 0 ? '#EF4444' : 'var(--gold2)';
+}
+function globalStart() {
+  if (globalIv) return;
+  globalIv = setInterval(function() {
+    globalSecs--;
+    updateGlobalClock();
+  }, 1000);
+}
+function globalStop() { if (globalIv) { clearInterval(globalIv); globalIv = null; } }
+function globalReset() { globalStop(); globalSecs = 3000; updateGlobalClock(); }
+function globalSet(s)  { globalStop(); globalSecs = s; updateGlobalClock(); }
+updateGlobalClock();
+
+// ── MINI TIMERS ───────────────────────────────────────────────────
+var miniIvs = {};
+var timerLabels = {
+  'mt-1-1': 'Saberes previos',
+  'mt-2-0': 'Explicación docente',
+  'mt-2-1': 'Cuestionario',
+  'mt-3-0': 'Revisión de respuestas',
+  'mt-3-1': 'Cierre y metacognición',
+};
+
+function startMini(id, secs) {
+  if (miniIvs[id]) clearInterval(miniIvs[id].iv);
+  var remaining = secs;
+  updateMiniDisplay(id, remaining);
+  showFloat(id, remaining);
+  miniIvs[id] = {
+    iv: setInterval(function() {
+      remaining--;
+      updateMiniDisplay(id, remaining);
+      syncFloat(id, remaining);
+      if (remaining <= 0) { clearInterval(miniIvs[id].iv); showNotif('⏰ ¡Tiempo! — ' + (timerLabels[id]||'')); }
+    }, 1000)
+  };
+}
+
+function stopMini(id) {
+  if (miniIvs[id]) clearInterval(miniIvs[id].iv);
+  closeFloat();
+}
+
+function updateMiniDisplay(id, s) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = fmtTime(s);
+  el.style.color = s <= 60 && s > 0 ? '#EF4444' : 'var(--gold2)';
+}
+
+// ── FLOAT TIMER ───────────────────────────────────────────────────
+function showFloat(id, secs) {
+  var ft = document.getElementById('float-timer');
+  var fd = document.getElementById('float-timer-display');
+  var fl = document.getElementById('float-timer-label');
+  fd.textContent = fmtTime(secs);
+  fl.textContent = timerLabels[id] || '';
+  ft.dataset.id  = id;
+  ft.style.display = 'block';
+  setTimeout(function() { ft.style.transform = 'scale(1)'; }, 30);
+}
+function syncFloat(id, secs) {
+  var ft = document.getElementById('float-timer');
+  if (!ft || ft.dataset.id !== id || ft.style.display === 'none') return;
+  var fd = document.getElementById('float-timer-display');
+  fd.textContent = fmtTime(secs);
+  fd.style.color = secs <= 60 && secs > 0 ? '#EF4444' : 'var(--gold2)';
+  ft.style.borderColor = secs <= 60 && secs > 0 ? '#EF4444' : 'var(--gold)';
+}
+function closeFloat() {
+  var ft = document.getElementById('float-timer');
+  ft.style.transform = 'scale(0)';
+  setTimeout(function() { ft.style.display = 'none'; }, 500);
+}
+
+// ── NOTIFICATION ──────────────────────────────────────────────────
+function showNotif(msg) {
+  var el = document.getElementById('remote-hud');
+  if (!el) return;
+  el.textContent = msg;
+  el.style.opacity = '1';
+  clearTimeout(el._t);
+  el._t = setTimeout(function() { el.style.opacity = '0'; }, 2200);
+}
+
+// ── QUIZ ──────────────────────────────────────────────────────────
+var Q_ANSWERS = {1:'B',2:'C',3:'A',4:'C',5:'A',6:'B',7:'B',8:'B',9:'C',10:'A'};
+var Q_TEXTS = {
+  1:'¿Cuál de los siguientes es un ejemplo de reporte administrativo?',
+  2:'El dueño de una ferretería quiere saber cuántos clavos, tornillos y pinturas le quedan en el almacén. ¿Qué reporte necesita?',
+  3:'¿A quién va dirigido principalmente un reporte de ingresos?',
+  4:'¿Cuál información NO pertenece a un reporte de ventas?',
+  5:'El director del PNSA quiere saber qué maestros llegaron tarde este mes. ¿Qué tipo de reporte necesita?',
+  6:'Un reporte muestra: producto, cantidad disponible y precio unitario. ¿A qué categoría pertenece?',
+  7:'¿Cuál es la diferencia principal entre el reporte de ventas y el reporte de ingresos?',
+  8:'En la próxima clase van a generar un Reporte de Ventas. ¿Qué campos DEBEN incluir en el detalle?',
+  9:'¿Cuál de los siguientes reportes usaría el encargado de logística de un supermercado para saber cuántos productos entraron y salieron del almacén?',
+  10:'Un banco necesita un informe que muestre todos los empleados activos, sus cargos y sus salarios. ¿Qué tipo de reporte es?'
+};
+var Q_OPTS = {
+  1:['Reporte de ventas del mes de enero','Reporte de asistencia del personal','Reporte de inventario de productos'],
+  2:['Reporte de ingresos','Reporte de empleados','Reporte de inventario'],
+  3:['Al director financiero o contador','Al encargado de limpieza','Al vigilante de la empresa'],
+  4:['Nombre del producto vendido','Cantidad vendida y monto total','Días de ausencia del empleado'],
+  5:['Reporte administrativo','Reporte de inventario','Reporte financiero'],
+  6:['Reporte financiero','Reporte de inventario','Reporte administrativo'],
+  7:['No hay diferencia, son el mismo reporte','Ventas registra los productos vendidos; ingresos muestra las ganancias netas','Ventas es para almacén; ingresos es para RRHH'],
+  8:['Nombre del empleado, días presentes y ausentes','Producto, cantidad vendida y monto total','Código de producto, stock disponible y precio unitario'],
+  9:['Reporte de asistencia','Reporte de ingresos','Reporte de entradas y salidas'],
+  10:['Reporte de empleados (administrativo)','Reporte de ingresos (financiero)','Reporte de inventario (logística)']
+};
+var Q_FEEDBACK = {
+  1:{ B:'✅ Correcto. El Reporte de Asistencia controla la presencia del personal — es administrativo.', wrong:'❌ El reporte que controla la presencia del personal es el Reporte de Asistencia (administrativo).' },
+  2:{ C:'✅ Correcto. El Reporte de Inventario muestra las existencias de productos disponibles.', wrong:'❌ Para saber cuántos productos quedan en el almacén se usa el Reporte de Inventario.' },
+  3:{ A:'✅ Correcto. Los reportes de ingresos son documentos financieros dirigidos al director financiero o contador.', wrong:'❌ Un reporte de ingresos es un documento financiero — lo consulta el director financiero o contador.' },
+  4:{ C:'✅ Correcto. Los días de ausencia pertenecen al Reporte de Asistencia, no a uno de ventas.', wrong:'❌ Los días de ausencia son del área administrativa (Reporte de Asistencia), no de ventas.' },
+  5:{ A:'✅ Correcto. El control de llegadas tarde es información administrativa de recursos humanos.', wrong:'❌ Controlar la asistencia y puntualidad del personal es una función administrativa.' },
+  6:{ B:'✅ Correcto. Producto, cantidad disponible y precio unitario son campos del Reporte de Inventario.', wrong:'❌ Esos campos (producto, cantidad, precio unitario) son del Reporte de Inventario.' },
+  7:{ B:'✅ Correcto. Ventas detalla los productos vendidos; Ingresos muestra el panorama financiero completo.', wrong:'❌ Son reportes distintos: Ventas registra qué se vendió; Ingresos muestra cuánto dinero entró en total.' },
+  8:{ B:'✅ ¡Perfecto! Producto, Cantidad y Monto son los campos del detalle de un Reporte de Ventas.', wrong:'❌ Para el Reporte de Ventas necesitas: Producto, Cantidad y Monto.' },
+  9:{ C:'✅ Correcto. El Reporte de Entradas y Salidas registra todos los movimientos de mercancía.', wrong:'❌ El reporte que registra movimientos de productos es el de Entradas y Salidas (logística).' },
+  10:{ A:'✅ Correcto. El Reporte de Empleados es un reporte administrativo que gestiona el personal.', wrong:'❌ Un informe de empleados con cargos y salarios es un Reporte de Empleados (administrativo).' }
+};
+
+var qAnswered = {}, qScore = 0, qSelected = {};
+
+function qAnswer(n, opt) {
+  if (qAnswered[n]) return;
+  qAnswered[n] = opt;
+  qSelected[n] = opt;
+  var correct = Q_ANSWERS[n];
+  var btns = document.querySelectorAll('#qc-'+n+' .quiz-opt');
+  var letters = ['A','B','C'];
+  btns.forEach(function(btn, i) {
+    btn.classList.add('disabled');
+    if (letters[i] === opt) {
+      btn.style.background = opt === correct ? 'rgba(74,222,128,.15)' : 'rgba(239,68,68,.12)';
+      btn.style.borderColor = opt === correct ? '#4ADE80' : '#EF4444';
+      btn.style.color       = opt === correct ? '#4ADE80' : '#ff8080';
+      btn.querySelector('.quiz-opt-letter').style.background = opt === correct ? 'rgba(74,222,128,.3)' : 'rgba(239,68,68,.3)';
+    }
+  });
+  var fb = document.getElementById('qf-'+n);
+  if (opt === correct) {
+    qScore = Math.round((qScore + 0.3) * 10) / 10;
+    fb.textContent = Q_FEEDBACK[n][correct];
+    fb.className = 'quiz-feedback show ok';
+    playCorrect();
+  } else {
+    fb.textContent = Q_FEEDBACK[n].wrong;
+    fb.className = 'quiz-feedback show err';
+    playWrong();
+  }
+  document.getElementById('q-prog').textContent = Object.keys(qAnswered).length + ' / 10';
+  document.getElementById('q-score').textContent = qScore;
+  if (Object.keys(qAnswered).length === 10) {
+    document.getElementById('pdf-btn-wrap').style.display = 'block';
+  }
+}
+
+function generateQuizPDF() {
+  var lines = [];
+  lines.push('POLITÉCNICO NUESTRA SEÑORA DE LA ALTAGRACIA (PNSA)');
+  lines.push('Ing. Juana Alt. Paulino · Análisis y Diseño de Reportes');
+  lines.push('');
+  lines.push('Act. 6.3.4 — Clasificación de Reportes Empresariales');
+  lines.push('Resultados del Cuestionario');
+  lines.push('Fecha: ' + new Date().toLocaleDateString('es-DO'));
+  lines.push('─────────────────────────────────────────────────');
+  lines.push('');
+
+  var letters = ['A','B','C'];
+  for (var i = 1; i <= 10; i++) {
+    var sel  = qSelected[i] || '—';
+    var cor  = Q_ANSWERS[i];
+    var mark = sel === cor ? '✓' : '✗';
+    var idx  = letters.indexOf(sel);
+    var optText = idx >= 0 ? Q_OPTS[i][idx] : '—';
+    lines.push(i + '. ' + Q_TEXTS[i]);
+    lines.push('   Respuesta seleccionada: ' + sel + '. ' + optText + '  ' + mark);
+    lines.push('');
+  }
+
+  lines.push('─────────────────────────────────────────────────');
+  lines.push('Puntuación total: ' + qScore.toFixed(1) + ' / 3.0 pts');
+  var pct = Math.round(qScore * 100 / 3);
+  lines.push('Porcentaje: ' + pct + '%');
+  lines.push('');
+  lines.push(pct >= 90 ? '🎉 ¡Excelente dominio del tema!'
+    : pct >= 70 ? '🌟 Buen desempeño'
+    : pct >= 50 ? '👍 Desempeño suficiente — hay aspectos a reforzar'
+    : '⚠ Requiere refuerzo del tema');
+
+  // Generate real PDF with jsPDF
+  try {
+    var jsPDF = window.jspdf.jsPDF;
+    var doc = new jsPDF({ orientation:'portrait', unit:'mm', format:'a4' });
+    var margin = 14;
+    var y = 18;
+    var pageW = 210;
+
+    // Header
+    doc.setFillColor(58, 0, 0);
+    doc.rect(0, 0, pageW, 28, 'F');
+    doc.setTextColor(240, 192, 48);
+    doc.setFontSize(11);
+    doc.setFont('helvetica','bold');
+    doc.text('POLITÉCNICO NUESTRA SEÑORA DE LA ALTAGRACIA (PNSA)', margin, 11);
+    doc.setFontSize(9);
+    doc.setFont('helvetica','normal');
+    doc.setTextColor(200, 180, 130);
+    doc.text('Ing. Juana Alt. Paulino · Análisis y Diseño de Reportes · Act. 6.3.4', margin, 19);
+    y = 38;
+
+    // Title
+    doc.setTextColor(200, 0, 0);
+    doc.setFontSize(14);
+    doc.setFont('helvetica','bold');
+    doc.text('Resultados del Cuestionario', margin, y); y += 8;
+    doc.setFontSize(10);
+    doc.setTextColor(100, 100, 100);
+    doc.setFont('helvetica','normal');
+    doc.text('Clasificación de Reportes Empresariales · ' + new Date().toLocaleDateString('es-DO'), margin, y); y += 10;
+
+    // Divider
+    doc.setDrawColor(200, 160, 0);
+    doc.setLineWidth(0.5);
+    doc.line(margin, y, pageW - margin, y); y += 8;
+
+    var letters = ['A','B','C'];
+    doc.setFontSize(10);
+
+    for (var i = 1; i <= 10; i++) {
+      if (y > 260) { doc.addPage(); y = 20; }
+      var sel = qSelected[i] || '—';
+      var cor = Q_ANSWERS[i];
+      var isOk = sel === cor;
+      var idx = letters.indexOf(sel);
+      var optTxt = idx >= 0 ? Q_OPTS[i][idx] : '—';
+
+      // Question number + text
+      doc.setFont('helvetica','bold');
+      doc.setFontSize(9.5);
+      doc.setTextColor(isOk ? 26 : 180, isOk ? 107 : 30, isOk ? 47 : 30);
+      doc.text(i + '.', margin, y);
+      doc.setTextColor(30, 30, 30);
+      var qLines = doc.splitTextToSize(Q_TEXTS[i], pageW - margin*2 - 8);
+      doc.text(qLines, margin + 8, y);
+      y += qLines.length * 5.5;
+
+      // Answer
+      doc.setFont('helvetica','normal');
+      doc.setFontSize(9);
+      var mark = isOk ? '✓' : '✗';
+      var color = isOk ? [26,107,47] : [180,30,30];
+      doc.setTextColor(color[0], color[1], color[2]);
+      var aLines = doc.splitTextToSize('   ' + mark + ' ' + sel + '. ' + optTxt, pageW - margin*2 - 8);
+      doc.text(aLines, margin + 8, y);
+      y += aLines.length * 5.5 + 4;
+    }
+
+    // Score footer
+    if (y > 248) { doc.addPage(); y = 20; }
+    doc.setDrawColor(200, 160, 0);
+    doc.line(margin, y, pageW - margin, y); y += 8;
+    doc.setFontSize(12);
+    doc.setFont('helvetica','bold');
+    doc.setTextColor(200, 160, 0);
+    var pct = Math.round(qScore * 100 / 3);
+    doc.text('Puntuación: ' + qScore.toFixed(1) + ' / 3.0 pts   (' + pct + '%)', margin, y); y += 8;
+    doc.setFontSize(10);
+    doc.setFont('helvetica','normal');
+    doc.setTextColor(80, 80, 80);
+    var verdict = pct >= 90 ? '¡Excelente dominio del tema!' : pct >= 70 ? 'Buen desempeño' : pct >= 50 ? 'Desempeño suficiente — hay aspectos a reforzar' : 'Requiere refuerzo del tema';
+    doc.text(verdict, margin, y);
+
+    doc.save('Resultados_Cuestionario_Act634.pdf');
+  } catch(e) {
+    alert('Error generando PDF: ' + e.message);
+  }
+}
+
+// ── CHECKLIST ─────────────────────────────────────────────────────
+var chkState = {1:null, 2:null, 3:null};
+var CHK_VALS = {L:100, P:50, N:0};
+
+function setChk(n, level, btn) {
+  var row = btn.closest('tr');
+  row.querySelectorAll('.lvl-btn').forEach(function(b) { b.classList.remove('sel-L','sel-P','sel-N'); });
+  btn.classList.add('sel-'+level);
+  chkState[n] = level;
+  updateChk();
+}
+
+function updateChk() {
+  var filled = Object.values(chkState).filter(function(v){ return v !== null; });
+  if (!filled.length) return;
+  var total = Object.values(chkState).reduce(function(s,v){ return s + (v ? CHK_VALS[v] : 0); }, 0);
+  var pct = Math.round(total / 3);
+  document.getElementById('chk-pct').textContent = pct + '%';
+  document.getElementById('chk-bar').style.width = pct + '%';
+  var msg = filled.length < 3 ? filled.length+'/3 evaluados'
+    : pct===100 ? '🎉 ¡Objetivo cumplido al 100%!'
+    : pct>=80   ? '🌟 ¡Muy buen logro!'
+    : pct>=50   ? '👍 En construcción'
+    :             '⚠ Requiere refuerzo';
+  document.getElementById('chk-msg').textContent = msg;
+  var bar = document.getElementById('chk-bar');
+  bar.style.background = pct>=90 ? 'linear-gradient(90deg,#1A6B2F,#4ADE80)'
+    : pct>=60 ? 'linear-gradient(90deg,#7A3A00,var(--gold))'
+    : 'linear-gradient(90deg,var(--red2),#FBB040)';
+}
+
+// ── EVAL RUBRIC ───────────────────────────────────────────────────
+var evalState = {1:null,2:null,3:null,4:null,5:null};
+var EVAL_VALS = {L:0.50, B:0.37, S:0.25, N:0};
+
+function setEval(n, level, btn) {
+  var row = btn.closest('tr');
+  row.querySelectorAll('.lvl-btn').forEach(function(b){ b.classList.remove('sel-L','sel-P','sel-N'); });
+  btn.classList.add('sel-'+level);
+  evalState[n] = level;
+  updateEval();
+}
+
+function updateEval() {
+  var total = Object.values(evalState).reduce(function(s,v){ return s + (v ? EVAL_VALS[v] : 0); }, 0);
+  document.getElementById('eval-total').textContent = total.toFixed(2) + ' / 2.50';
+  var filled = Object.values(evalState).filter(function(v){ return v!==null; }).length;
+  var msg = filled < 5 ? filled+'/5 indicadores evaluados'
+    : total>=2.3 ? '🎉 ¡Excelente desempeño!'
+    : total>=1.8 ? '🌟 Buen desempeño'
+    : total>=1.2 ? '👍 Desempeño suficiente'
+    :              '⚠ Necesita refuerzo';
+  document.getElementById('eval-msg').textContent = msg;
+}
+
+// ── SOUNDS ────────────────────────────────────────────────────────
+function playCorrect() {
+  try {
+    var ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [[523,.0],[659,.1],[784,.2],[1047,.3]].forEach(function(p) {
+      var o = ctx.createOscillator(); var g = ctx.createGain();
+      o.type='triangle'; o.frequency.value=p[0];
+      var t = ctx.currentTime+p[1];
+      g.gain.setValueAtTime(.1,t); g.gain.exponentialRampToValueAtTime(.001,t+.2);
+      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+.22);
+    });
+  } catch(e){}
+}
+function playWrong() {
+  try {
+    var ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [[300,.0],[220,.18]].forEach(function(p) {
+      var o = ctx.createOscillator(); var g = ctx.createGain();
+      o.type='sawtooth'; o.frequency.value=p[0];
+      var t = ctx.currentTime+p[1];
+      g.gain.setValueAtTime(.1,t); g.gain.exponentialRampToValueAtTime(.001,t+.25);
+      o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+.28);
+    });
+  } catch(e){}
+}
+
+// ── REMOTE CONTROL (puntero) ──────────────────────────────────────
+var TOTAL_TABS = 4;
+var tabNames = ['','Conexión y activación','Construcción del aprendizaje','Consolidación y metacognición','Evaluación'];
+var _scrollIv = null;
+function _startScroll(dir) { if (_scrollIv) return; _scrollIv = setInterval(function(){ window.scrollBy(0, dir*8); }, 8); }
+function _stopScroll() { if (_scrollIv) { clearInterval(_scrollIv); _scrollIv=null; } }
+
+window.addEventListener('keydown', function(e) {
+  var tag = document.activeElement ? document.activeElement.tagName : '';
+  if (tag==='INPUT'||tag==='TEXTAREA') return;
+
+  if (e.key==='PageUp') { e.preventDefault(); e.stopPropagation(); _startScroll(-1); return; }
+  if (e.key==='PageDown') { e.preventDefault(); e.stopPropagation(); _startScroll(1); return; }
+  if (e.key==='b'||e.key==='B') {
+    e.preventDefault(); e.stopPropagation();
+    var next = Math.min(currentTab+1, TOTAL_TABS);
+    if (next!==currentTab) { switchTab(next); showNotif('▶  '+tabNames[next]); }
+    else showNotif('▶  Última pestaña');
+    return;
+  }
+  if (e.key==='Escape') {
+    e.preventDefault(); e.stopPropagation();
+    var prev = Math.max(currentTab-1, 1);
+    if (prev!==currentTab) { switchTab(prev); showNotif('◀  '+tabNames[prev]); }
+    else showNotif('◀  Primera pestaña');
+    return;
+  }
+  if (e.key==='F5') { e.preventDefault(); e.stopPropagation(); return; }
+}, true);
+
+window.addEventListener('keyup', function(e) {
+  if (e.key==='PageUp'||e.key==='PageDown') _stopScroll();
+}, true);
+</script>
+</body>
+</html>
